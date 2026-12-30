@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HWK Studio · RoastCtrl-M1 规格工作台</title>
+<style>
+:root{color-scheme:dark;--bg:#191b1e;--sidebar:#16181a;--surface:#1e2124;--paper:#1b1d20;--line:#303438;--sub:#939b9f;--text:#e8ecec;--accent:#63e2b6;--amber:#dfb46c;--danger:#ec9392;--sidebar-w:226px;--chat-w:360px;font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font-size:13px;display:flex;flex-direction:column;overflow:hidden}button,textarea,select,input{font:inherit;color:inherit}button{border:0;background:transparent;border-radius:6px;cursor:pointer;color:var(--sub);padding:6px 9px;white-space:nowrap}button:hover{background:#ffffff0e;color:var(--text)}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.36;cursor:not-allowed}button.primary{background:var(--accent);color:#14392d;font-weight:650}button.primary:hover{background:#86edcc}button.outline{border:1px solid var(--line);color:#c4ceca}.muted{color:var(--sub)}.green{color:var(--accent)}.amber{color:var(--amber)}.small{font-size:11px}.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.grow{flex:1}.row{display:flex;align-items:center;gap:8px}a{color:var(--accent)}[hidden]{display:none!important}::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:#3d4245;border-radius:6px}
+.top{height:51px;flex:none;display:flex;align-items:center;padding:0 16px;gap:14px;background:#1b1d20;border-bottom:1px solid var(--line)}.brand{font-size:15px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}.brand-logo{font-size:22px;color:var(--accent)}.top-title{border-left:1px solid #3a3e42;padding-left:15px;color:#b9c1c3;font-size:12px}.top-status{font-size:11px;color:var(--sub);display:flex;align-items:center;gap:6px}.status-dot{height:6px;width:6px;border-radius:50%;background:var(--accent)}.workspace{flex:1;min-height:0;display:grid;grid-template-columns:var(--sidebar-w) var(--chat-w) minmax(0,1fr)}
+.sidebar{background:var(--sidebar);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:13px 10px;min-width:0;overflow:auto}.nav-button{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:9px 10px;font-size:13px;color:#c8cecc;margin-bottom:2px}.nav-button>.icon{color:#929e9d}.nav-heading{display:flex;align-items:center;justify-content:space-between;padding:0 8px;margin:22px 0 6px;color:#818b8d;font-size:11px;font-weight:600}.project{display:flex;align-items:center;gap:7px;padding:8px 8px;color:#e2e7e5;font-size:12px;font-weight:600}.project .icon{color:#adb9b5}.thread{margin:1px 0 2px 12px;padding:8px 8px 8px 12px;border-radius:6px;color:#a2acad;display:flex;align-items:center;gap:8px;width:calc(100% - 12px);text-align:left;font-size:12px;overflow:hidden}.thread.active{background:#28352f;color:#d9f7ec}.thread.active .icon{color:var(--accent)}.thread .label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thread .thread-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);margin-left:auto;flex:none}.project-link{font-weight:400;color:#9da6a5;text-decoration:none}.sidebar-bottom{margin-top:auto;padding:14px 8px 1px;color:#7e8a8a;font-size:11px;line-height:1.8}.sidebar-bottom span{color:#b3c0bd}
+.chat{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1px solid var(--line);background:#1b1e20}.pane-head{height:48px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:8px}.pane-head b{font-size:13px;font-weight:600}.pane-head .icon{color:#879593}.messages{overflow:auto;flex:1;min-height:0;padding:20px 15px 10px}.message{font-size:13px;line-height:1.75;margin:0 0 20px;overflow-wrap:anywhere}.message.user{max-width:94%;margin-left:auto;background:#2a3032;border:1px solid #363d40;border-radius:12px 12px 3px 12px;padding:10px 12px;color:#e4e9e8;white-space:pre-wrap}.message.agent .who{display:flex;gap:7px;align-items:center;font-size:12px;margin-bottom:8px;color:#e7eeeb;font-weight:600}.agent-icon{color:var(--accent);font-size:16px}.message.agent p{margin:0 0 9px;color:#c3cccb}.message.agent strong{color:#e4eeeb}.agent-list{padding-left:18px;margin:8px 0 12px;color:#c3cccb}.agent-list li{margin:4px 0}.agent-ref{font-size:11px;color:var(--accent);display:inline;padding:0 2px}.proposal-card{border:1px solid #3d5350;border-radius:8px;background:#212c29;padding:12px;margin:12px 0}.proposal-title{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#dbf4ea}.proposal-card p{font-size:12px!important;margin:7px 0!important;color:#aebfba!important}.proposal-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.proposal-actions button{font-size:12px}.compose{padding:10px 12px 14px;flex:none;border-top:1px solid #252b2e}.context-tag{font-size:11px;color:#a4b6b0;display:flex;align-items:center;gap:6px;margin:0 0 7px;max-width:100%}.context-tag button{font-size:12px;padding:0 5px}.composer{background:#272c2f;border:1px solid #465052;border-radius:11px;padding:9px;box-shadow:0 6px 16px #0002}.composer:focus-within{border-color:#69bca2}.composer textarea{display:block;resize:none;width:100%;min-height:72px;max-height:170px;background:transparent;border:0;outline:none;padding:3px 3px 9px;line-height:1.5;user-select:text}.composer textarea:focus-visible{outline:none}.composer textarea::placeholder{color:#87918f}.composer-tools{display:flex;gap:3px;align-items:center;flex-wrap:wrap}.composer-tools button{padding:5px 6px;font-size:11px;display:flex;align-items:center;gap:4px}.composer-tools select{height:27px;background:transparent;border:none;padding:4px 2px 4px 4px;color:#aebbb8;font-size:11px;max-width:106px}.composer-tools select option{background:#24282b}.send{margin-left:auto;min-width:29px;height:29px;display:grid!important;place-items:center;padding:0!important;border-radius:7px!important}.compose-footer{display:flex;align-items:center;gap:6px;margin-top:7px;color:#788583;font-size:10px}.folder-name{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.artifact{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--paper)}.artifact-tabs{height:48px;flex:none;display:flex;align-items:stretch;border-bottom:1px solid var(--line);padding:0 10px;gap:2px;overflow:auto}.artifact-tabs button{border-radius:0;padding:0 14px;position:relative;font-size:12px;display:flex;align-items:center;gap:6px;color:#9ca8a7}.artifact-tabs button.active{color:var(--accent);background:#58dfad08}.artifact-tabs button.active:after{content:"";height:2px;background:var(--accent);position:absolute;bottom:0;left:10px;right:10px}.artifact-tabs .tab-name{font-weight:650}.tab-mark{width:6px;height:6px;border-radius:50%;background:var(--amber)}.doc-toolbar{display:flex;align-items:center;gap:7px;min-height:52px;flex:none;padding:7px 15px;background:#1d2023;border-bottom:1px solid var(--line);flex-wrap:wrap}.doc-toolbar select{background:#23282a;border:1px solid #3b4546;border-radius:6px;padding:5px 7px;font-size:11px;max-width:150px}.doc-toolbar .icon{width:14px;height:14px}.doc-toolbar button{font-size:11.5px;padding:5px 7px;display:flex;align-items:center;gap:5px}.doc-titlebar{display:flex;align-items:center;gap:7px;flex:1;min-width:145px}.doc-titlebar .icon{color:var(--accent)}.doc-titlebar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.state{font-size:10px;color:var(--sub);border:1px solid #41494a;border-radius:999px;padding:3px 7px;white-space:nowrap}.state.draft{color:var(--amber);border-color:#63533c;background:#302a20}.state.approved{color:var(--accent);border-color:#396455}.doc-scroll{overflow:auto;min-height:0;flex:1;position:relative}.doc-inner{max-width:1010px;margin:auto;padding:27px clamp(16px,3vw,40px) 60px;line-height:1.75;user-select:text;overflow-wrap:anywhere}.doc-inner h1{font-size:22px;font-weight:650;letter-spacing:-.5px;line-height:1.4;margin:0 0 17px;color:#eff4f2}.doc-inner h2{font-size:17px;color:#e6eeeb;margin:27px 0 12px;line-height:1.4;scroll-margin-top:17px}.doc-inner h3{font-size:14px;color:#cbdcd5;margin:19px 0 8px;scroll-margin-top:17px}.doc-inner p{margin:8px 0;color:#bdc7c4}.doc-inner hr{border:0;border-top:1px solid #343b3d;margin:23px 0}.doc-inner ul,.doc-inner ol{padding-left:21px;margin:7px 0;color:#bfc9c5}.doc-inner li{margin:5px 0}.doc-inner strong{color:#e3ebe8;font-weight:650}.doc-inner code{font:11.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#aee4cf;background:#263731;padding:2px 4px;border-radius:4px}.doc-inner pre{background:#141719;border:1px solid #30383a;padding:12px;line-height:1.5;border-radius:7px;overflow:auto;white-space:pre-wrap}.doc-inner pre code{background:transparent;padding:0}.doc-inner .table-wrap{overflow:auto;border:1px solid #383f41;border-radius:7px;margin:10px 0 17px}.doc-inner table{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.65;background:#202427}.doc-inner th{font-weight:600;color:#afbcb8;background:#292f31;text-align:left;white-space:nowrap}.doc-inner th,.doc-inner td{vertical-align:top;padding:8px 10px;border-right:1px solid #343c3e;border-bottom:1px solid #343c3e}.doc-inner th:last-child,.doc-inner td:last-child{border-right:0}.doc-inner tr:last-child td{border-bottom:0}.doc-inner td{color:#c1cbca;min-width:80px}.doc-inner tr.target-row td{background:#274139;border-bottom-color:#457061}.doc-inner .changed-block{border-left:3px solid var(--accent);background:#24413960;padding:4px 10px;border-radius:3px}.doc-inner mark{background:#275c46;color:#9ff1cd;padding:0 2px;border-radius:2px}.doc-inner .focus-target{outline:1px solid var(--accent);outline-offset:3px}.doc-inner input[type=checkbox]{accent-color:var(--accent);margin:0 6px 0 0;pointer-events:none}.outline-nav{display:flex;gap:6px;overflow:auto;white-space:nowrap;padding:8px 15px;border-bottom:1px solid #2e3538;flex:none;background:#1b1f21}.outline-nav button{font-size:10px;padding:4px 7px;background:#252a2d;color:#b3beb9}.review-banner{flex:none;padding:9px 14px;color:#c6d9cf;background:#26392f;border-bottom:1px solid #3d574b;display:flex;align-items:center;gap:8px;font-size:11px}.review-banner .icon{color:var(--accent)}.review-banner button{padding:3px 6px;background:#3b5348;color:#dcf1e5;font-size:11px}.doc-footer{height:29px;flex:none;display:flex;align-items:center;gap:8px;padding:0 15px;border-top:1px solid var(--line);color:#87928f;font-size:10px}.doc-editor{width:100%;height:100%;resize:none;background:#121619;color:#e1ece6;padding:25px;border:0;outline:none;font:12px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap}.doc-editor:focus-visible{outline:none}.diff-list{max-width:940px;margin:auto;padding:22px clamp(16px,3vw,36px)}.diff-list h2,.impact-view h2{font-size:18px;margin:0 0 7px}.diff-item{border:1px solid #394145;border-radius:8px;overflow:hidden;margin:14px 0;background:#1e2425}.diff-item h3{font-size:12px;font-weight:600;margin:0;padding:10px 12px;background:#262d2f;display:flex;align-items:center;gap:8px}.diff-row{font:12px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 13px;user-select:text}.old{color:#efb3ae;background:#502c2c55;border-left:3px solid #b86060}.new{color:#b5edce;background:#21533a65;border-left:3px solid #55c08c}.diff-add{color:#b5edce;background:#21533a65;border-left:3px solid #55c08c}.impact-view{padding:23px clamp(16px,3vw,35px) 35px;max-width:980px;margin:auto}.impact-root{border:1px solid #4d826d;background:#243d34;border-radius:9px;padding:13px 15px;margin:17px 0 0}.impact-root small{display:block;color:#9ac9b7;font-size:10px;margin-bottom:4px}.impact-root strong{font-size:14px}.impact-connector{height:21px;width:1px;background:#55776c;margin:0 auto}.impact-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}.impact-group{border:1px solid #3b4745;border-radius:8px;background:#1e2526;min-width:0}.impact-group h3{font-size:12px;margin:0;padding:9px 10px;border-bottom:1px solid #374442;color:#9ccbb8;display:flex;align-items:center;gap:7px}.impact-node{padding:10px 10px;border-bottom:1px solid #323b3b;display:block;text-align:left;white-space:normal;width:100%;border-radius:0}.impact-node:last-child{border-bottom:0}.impact-node b{color:#e1e9e5;font-size:12px;display:block}.impact-node span{font-size:11px;line-height:1.5;color:#9eafaa;display:block;margin-top:5px}.impact-node i{font-style:normal;display:inline-block;color:var(--amber);font-size:10px;margin-top:5px}.impact-footer{padding:12px 0 5px;color:#a5b7b0;font-size:12px}.empty-state{padding:45px 20px;text-align:center;color:var(--sub)}.toast{position:fixed;bottom:46px;left:50%;transform:translateX(-50%);background:#333c3b;color:#e9f1ec;border:1px solid #4e6159;padding:9px 14px;border-radius:8px;box-shadow:0 8px 28px #0005;z-index:30;font-size:12px}.dialog-backdrop{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:50;backdrop-filter:blur(3px)}.dialog{width:min(440px,92vw);border:1px solid #46504e;border-radius:13px;background:#23292b;padding:20px;box-shadow:0 20px 80px #0008}.dialog h2{font-size:17px;margin:0 0 10px}.dialog p{color:#b5c2bd;line-height:1.7;margin:0 0 17px}.dialog .actions{display:flex;justify-content:flex-end;gap:8px}.archive-note{font-size:11px;padding:11px 12px;border:1px solid #48513c;background:#2b2d24;color:#dcc58f;border-radius:8px;line-height:1.65;margin:10px 0 17px}
+@media(max-width:1100px){:root{--sidebar-w:190px;--chat-w:320px}.doc-toolbar{gap:4px;padding:6px 10px}.doc-toolbar button{padding:5px}.doc-inner{padding:20px 18px 50px}.artifact-tabs button{padding:0 10px}}@media(max-width:860px){.workspace{grid-template-columns:310px minmax(0,1fr)}.sidebar{display:none}.top .top-title{display:none}.doc-titlebar{min-width:120px}.artifact-tabs button{padding:0 8px}}@media(max-width:760px){body{overflow:auto;height:auto;min-height:100vh}.workspace{display:flex;flex-direction:column;min-height:calc(100vh - 51px)}.chat{height:460px;border-bottom:1px solid var(--line)}.artifact{height:780px}.top{position:sticky;top:0;z-index:10}.top-status{display:none}.impact-columns{grid-template-columns:1fr}.doc-titlebar{min-width:100px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13l4-4m-5 7H7a4 4 0 0 1 0-8h4m4 0h2a4 4 0 0 1 0 8h-4"/></symbol><symbol id="i-diff" viewBox="0 0 24 24"><path d="M6 3v14m-3-3 3 3 3-3M18 21V7m-3 3 3-3 3 3M9 7h6M9 17h6"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4-1 12-12-4-4L4 15zM13 6l4 4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="6" rx="1"/><rect x="2" y="15" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><path d="M12 9v3H5v3m7-3h7v3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h4v4H8zM12 10h4v6m-6-4v4h4"/></symbol>
+</defs></svg>
+<header class="top"><div class="brand"><span class="brand-logo">✳</span> HWK Studio</div><span class="top-title">RoastCtrl-M1 / 中药饮片智能炒炙控制系统</span><div class="grow"></div><span class="top-status"><i class="status-dot"></i><span id="saveLabel">本地原型 · 已加载规格文档</span></span><button class="outline" id="edaButton"><svg class="icon"><use href="#i-board"/></svg> EDA 工程</button></header>
+<div class="workspace">
+<aside class="sidebar"><button class="nav-button" id="newChat"><svg class="icon"><use href="#i-plus"/></svg> 新建对话</button><button class="nav-button" id="openKnowledge"><svg class="icon"><use href="#i-folder"/></svg> 项目知识空间</button><div class="nav-heading"><span>嘉立创 EDA 项目</span></div><div class="project"><svg class="icon"><use href="#i-chevron"/></svg><svg class="icon"><use href="#i-folder"/></svg> RoastCtrl-M1</div><button class="thread active" id="mainThread"><svg class="icon"><use href="#i-chat"/></svg><span class="label">六路采集变更评审</span><span class="thread-dot" id="threadDot"></span></button><button class="thread" data-open-doc="PRD"><svg class="icon"><use href="#i-file"/></svg><span class="label">需求定义</span></button><button class="thread" data-open-doc="HDS"><svg class="icon"><use href="#i-file"/></svg><span class="label">总体方案</span></button><button class="thread" data-open-doc="LLD"><svg class="icon"><use href="#i-file"/></svg><span class="label">详细设计</span></button><a class="project project-link" href="index.html?view=eda"><svg class="icon"><use href="#i-folder"/></svg> PMSM 电机驱动板</a><div class="sidebar-bottom"><span>本地工作区</span><br>3 份真实规格文档 · 离线演示</div></aside>
+<section class="chat" aria-label="Agent 对话"><div id="messages" class="messages" aria-live="polite"></div><div class="compose"><div id="contextTag" class="context-tag" hidden><svg class="icon"><use href="#i-link"/></svg><span id="contextText"></span><button id="clearContext" aria-label="移除引用">×</button></div><div class="composer"><textarea id="chatInput" aria-label="输入需求或修改意见" placeholder="输入需求或修改意见，@ 引用文档…"></textarea><div class="composer-tools"><button id="attachButton" title="附加需求 Markdown 或文本"><svg class="icon"><use href="#i-plus"/></svg></button><select id="model" aria-label="模型"><option>GPT-5</option><option>Claude</option><option>本地模型</option></select><button id="sendButton" class="primary send" aria-label="发送"><svg class="icon"><use href="#i-arrow"/></svg></button></div></div><div class="compose-footer"><span>在项目内操作</span><span class="grow"></span><span>Enter 发送</span></div><input id="attachPicker" type="file" accept=".txt,.md" hidden></div></section>
+<section class="artifact" aria-label="项目产物工作台"><nav class="artifact-tabs" id="tabs"><button data-tab="PRD" class="active"><svg class="icon"><use href="#i-file"/></svg><span class="tab-name">PRD</span><span class="tab-mark"></span></button><button data-tab="HDS"><svg class="icon"><use href="#i-file"/></svg><span class="tab-name">HDS</span><span class="tab-mark"></span></button><button data-tab="LLD"><svg class="icon"><use href="#i-file"/></svg><span class="tab-name">LLD</span><span class="tab-mark"></span></button><button data-tab="impact"><svg class="icon"><use href="#i-network"/></svg>关联影响</button><span class="grow"></span></nav><div class="doc-toolbar" id="docToolbar"><div class="doc-titlebar"><svg class="icon"><use href="#i-file"/></svg><b id="docLabel">硬件产品需求规格书</b><span id="docState" class="state draft">待评审</span></div><select id="versionSelect" aria-label="文档版本"></select><button id="editButton" title="编辑 Markdown"><svg class="icon"><use href="#i-edit"/></svg>编辑</button><button id="diffButton"><svg class="icon"><use href="#i-diff"/></svg>对比</button><button id="exportButton" title="导出当前 Markdown"><svg class="icon"><use href="#i-download"/></svg></button></div><div class="outline-nav" id="outlineNav"></div><div id="reviewBanner" class="review-banner"><svg class="icon"><use href="#i-network"/></svg><span id="reviewText">F-04 需求变更已生成草案，关联 HDS 和 LLD</span><span class="grow"></span><button id="reviewAction">查看影响 ↗</button></div><div id="docScroll" class="doc-scroll"></div><footer class="doc-footer"><span id="docSource">RC-M1-PRD-001</span><span class="grow"></span><span id="docFooterStatus">来源 · V1.0 已冻结</span></footer></section>
+</div>
+<div class="toast" id="toast" role="status" hidden></div><div class="dialog-backdrop" id="dialogBackdrop" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><p id="dialogBody"></p><div class="actions"><button id="dialogCancel">取消</button><button id="dialogConfirm" class="primary">确认</button></div></div></div>
+<script id="source-data" type="application/json">{"PRD":"# RoastCtrl-M1 硬件产品需求规格书（PRD）\n\n| 属性 | 内容 |\n| :--- | :--- |\n| **文档编号** | RC-M1-PRD-001 |\n| **项目代号** | RoastCtrl-M1（中药饮片智能炒炙控制系统） |\n| **文档版本** | V1.0 |\n| **文档状态** | 已评审冻结 |\n| **适用对象** | 产品管理、硬件研发、结构设计、嵌入式/PLC、测试验证 |\n\n## 修订记录\n\n| 版本 | 日期 | 修改摘要 |\n| :--- | :--- | :--- |\n| V0.1 | 2026-03-05 | 初稿建立，定义核心工艺控制对象与现场环境约束 |\n| V1.0 | 2026-03-12 | 冻结硬件接口范围、安全联锁红线、EMC 等级与 BOM 成本目标 |\n\n---\n\n## 1. 产品概述与部署环境\n\n### 1.1 产品定位\nRoastCtrl-M1 为面向中药饮片连续式/批次式炒炙产线的工业级边缘采集与控制主板。设备用于执行进料、滚筒炒炙、出料振动及辅助检测设备供电控制，同时采集多路高温、含水率、气味浓度与设备安全联锁状态，并与上位机工控网关保持实时闭环通信。\n\n### 1.2 部署环境\n- 安装方式：产线电控柜内 35mm 标准 DIN 导轨安装。\n- 周边干扰源：邻近电加热炉体、大功率变频器、交流接触器及电磁除尘设备。\n\n---\n\n## 2. 功能需求清单\n\n| 编号 | 功能模块 | 优先级 | 功能描述 | 硬件接口与性能约束 |\n| :--- | :--- | :---: | :--- | :--- |\n| F-01 | **进料口控制** | P0 | 进料流水线启停控制及运行状态反馈 | 1 路隔离 DO 控制 + 1 路隔离 DI 料位/到位反馈；支持介质未达设定温度时暂缓进料联锁 |\n| F-02 | **炒药机驱动与调速** | P0 | 滚筒停止/正转/反转控制，电机旋转频率调节（0~50Hz） | 隔离 RS485 接口对接变频器（Modbus-RTU）+ 1 路隔离 DI 读取变频故障信号 |\n| F-03 | **炒药机加热与除尘** | P0 | 电加热启停/周期控温，除尘风机启停 | 2 路隔离 DO（加热、除尘）+ 1 路隔离 DI 读取二级机械超温开关 + 1 路除尘运行反馈 |\n| F-04 | **四路高温采集** | P0 | 实时采集一区温度、二区温度、介质温度（如河砂）、出料温度 | 4 路独立 K 型热电偶接口，量程 **0~460℃**，全量程隔离采样，支持断偶/短路故障检测 |\n| F-05 | **出料口振动控制** | P0 | 出料口启停及周期性振动节拍控制 | 1 路隔离 DO 控制，支持振动时间 **0~500ms**、间隔时间 **0~500ms** 可调 + 1 路运行反馈 |\n| F-06 | **设备柜辅助电源管理** | P0 | 独立控制工业相机、近红外水分仪、气体传感器的上电/断电 | 3 路独立隔离 DO 驱动控制柜中间继电器 |\n| F-07 | **安全联锁与模式切换** | P0 | 物理急停信号检测与硬件断电；现场手动/自动模式切换检测 | 急停常闭触点（NC）串联外部安全继电器硬件切断动力电，主板通过隔离 DI 读取状态 |\n| F-08 | **多源传感器对接** | P0 | 接入近红外水分仪（含水率 0~100.00%）、PID 气体传感器（浓度 PPM）、工业视觉相机抓拍触发 | 100M 工业以太网对接网关/水分仪；隔离 RS485 对接气体传感器；高速光耦输出相机硬触发脉冲 |\n| F-09 | **状态告警与掉电保护** | P1 | 声光三色灯控制、运行/通信/故障 LED 指示、断电工艺参数保持与本地时钟 | 1 路报警 DO；非易失铁电存储（FRAM）；带后备电池温补 RTC |\n\n---\n\n## 3. 电气、精度与可靠性指标\n\n### 3.1 供电与功耗\n- 额定供电：DC 24V，允许波动范围 ±20%（18V ~ 30V）。\n- 整板最大功耗：≤ 15W（不含外部大功率接触器、电机及加热负载）。\n- 电源防护：具备防反接保护、过流保护及感性反电动势抑制能力。\n\n### 3.2 采集精度与实时性\n- 温度采集：0~460℃ 全量程综合误差 ≤ ±1.5℃，分辨率 ≤ 0.25℃，单路更新周期 ≤ 200ms。\n- 控制周期：与上位机工控网关维持 50ms 级心跳式控制帧通信，通信中断超阈值时触发安全保护策略。\n- 相机硬触发延迟：控制信号至输出端传输延迟 \u003c 10µs，支持与出料振动间歇窗口精准对齐。\n\n### 3.3 电气隔离与环境适应性\n- 电气隔离耐压：核心逻辑域与 24V 现场 IO、两路 RS485 总线、热电偶模拟前端之间隔离耐压 ≥ 1500Vrms（1 min）。\n- 工作温度：-20℃ ~ +70℃；存储温度：-40℃ ~ +85℃；工作湿度：5% ~ 95% RH（无凝露）。\n- 表面防护：PCB 整板需预留三防漆喷涂工艺（抗粉尘、潮气及药材挥发气味腐蚀）。\n\n### 3.4 EMC 抗扰度目标（参照 GB/T 17626 / IEC 61000-4）\n\n| 测试项目 | 标准依据 | 目标等级 / 参数 | 判定准则 |\n| :--- | :--- | :--- | :---: |\n| 静电放电（ESD） | IEC 61000-4-2 | 接触放电 ±6kV，空气放电 ±8kV | B 级（允许瞬时波动，可自恢复，不死机/不误动作） |\n| 电快速瞬变脉冲群（EFT） | IEC 61000-4-4 | 电源口 ±2kV，通信/IO 口 ±1kV（5kHz/100kHz） | B 级 |\n| 浪涌（Surge） | IEC 61000-4-5 | 电源/RS485 差模 ±1kV，共模 ±2kV | B 级 |\n\n---\n\n## 4. 结构与工艺接口约束\n- 主板外形尺寸：**145mm × 90mm**（矩形），适配标准工业 DIN 导轨金属/阻燃外壳。\n- 接线端子：全部外部接线采用 **3.81mm / 5.08mm 可插拔工业接线端子**，分别布置于 PCB 上、下两侧边缘，便于柜内走线与现场快速换板维护。\n- 指示与操作面：前面板朝向露出状态 LED（PWR / RUN / ETH / ERR）、RJ45 工业网口、拨码开关（RS485 终端电阻）及复位孔。\n\n---\n\n## 5. 成本目标与交付要求\n- 电子 BOM 目标成本（单主板含贴片、外壳与三防处理，不含外接传感器、相机、接触器）：\n  - 工程样品（5~20 片）：≤ ¥480 / 片\n  - 小批量产（500~1000 片）：**≤ ¥260 / 片**\n- 交付物清单：硬件总体方案（HDS）、原理图与 PCB 生产文件（Gerber / BOM / CPL / 3D STEP）、详细电路与 PCB 约束文档（LLD）、设备接口协议规范（ICD）及回板测试报告。\n\n---\n\n## 6. 需求冻结签核检查点\n- [x] 功能清单（F-01 ~ F-09）及工艺量程边界确认\n- [x] 急停与超温二级硬件安全联锁架构确认\n- [x] 145mm × 90mm 外形尺寸与上下出线端子排布方向确认\n- [x] EMC 等级与批量电子 BOM 目标（≤ ¥260）确认\n","HDS":"# RoastCtrl-M1 硬件总体方案与规格书（HDS）\n\n| 属性 | 内容 |\n| :--- | :--- |\n| **文档编号** | RC-M1-HDS-002 |\n| **项目代号** | RoastCtrl-M1（中药饮片智能炒炙控制系统） |\n| **文档版本** | V1.0 |\n| **文档状态** | 已评审冻结 |\n| **适用对象** | 硬件研发、嵌入式/PLC、采购供应链、测试验证 |\n| **前置引用** | 《RC-M1-PRD-001 硬件产品需求规格书 V1.0》 |\n\n## 修订记录\n\n| 版本 | 日期 | 修改摘要 |\n| :--- | :--- | :--- |\n| V0.1 | 2026-03-14 | 完成主控架构、五域隔离电源树与核心器件初选 |\n| V1.0 | 2026-03-19 | 修正 RMII 与 SPI1 引脚复用冲突（SPI1_MOSI 改至 PB5），冻结 Pinmux 与初版 BOM |\n\n---\n\n## 1. 系统总体架构框图\n\n```mermaid\nflowchart TB\n    subgraph PWR[\"五域隔离电源架构 (DC 24V 输入)\"]\n        IN24[\"DC 24V 输入 (保险+防反接+TVS+共模滤波)\"]\n        IN24 --> F24[\"域1: VIN_24V_FIELD (现场继电器/IO回路)\"]\n        IN24 --> BUCK5[\"宽压降压 LMR14030 (40V耐压 → VCC_5V_SYS)\"]\n        BUCK5 --> DIG33[\"域2: VDD_3V3_DIG (主控/以太网/逻辑)\"]\n        BUCK5 --> ISO_TC[\"域3: B0505S + SGM2036 (热电偶隔离 3.3V)\"]\n        BUCK5 --> ISO_485[\"域4/5: 2x 隔离电源 (RS485-1 / RS485-2 独立 5V)\"]\n    end\n\n    subgraph CORE[\"主控与监控核心\"]\n        MCU[\"STM32F407VGT6 (168MHz 工业级 LQFP100)\"]\n        WDT[\"外部硬件看门狗 SP706 (1.6s 超时复位)\"]\n        MEM[\"I2C1: FRAM FM24CL64B + 温补RTC RX8025T\"]\n        MCU \u003c--> WDT\n        MCU \u003c--> MEM\n    end\n\n    subgraph ISO_COM[\"工业通信总线 (全隔离)\"]\n        MCU \u003c-->|RMII 50MHz| PHY[\"工业PHY YT8512C + 集成变压器RJ45\"]\n        PHY \u003c-->|100M 以太网| NET[\"上位机网关(TCP 50ms) / 近红外水分仪(Modbus-TCP)\"]\n        MCU \u003c-->|USART2 + 隔离| R485_1[\"隔离RS485-1 (三级防护) → PID气体传感器\"]\n        MCU \u003c-->|USART3 + 隔离| R485_2[\"隔离RS485-2 (三级防护) → 炒药机变频器(0-50Hz)\"]\n    end\n\n    subgraph ISO_SENS[\"现场采集与执行 (全隔离)\"]\n        MCU \u003c-->|隔离SPI1 + 4xCS| TC[\"4x MAX31856 (K型热电偶 0-460℃ + 断偶报警)\"]\n        DI[\"8路光耦隔离DI (24V湿接点: 急停/手自动/超温/限位)\"] -->|光耦隔离| MCU\n        MCU -->|光耦+达林顿驱动| DO[\"8路继电器DO (进料/加热/除尘/出料/设备柜电源)\"]\n        MCU -->|高速光耦 TLP2361| CAM[\"工业相机24V硬件触发输出 (\u003c10μs)\"]\n    end\n\n    DIG33 --> CORE\n    ISO_TC --> TC\n    ISO_485 --> R485_1\n    ISO_485 --> R485_2\n    F24 --> DI\n    F24 --> DO\n```\n\n---\n\n## 2. 关键元器件选型与对比\n\n| 子系统 | 选定料号 | 关键参数与选型依据 | 备选料号与未选用原因 |\n| :--- | :--- | :--- | :--- |\n| **主控 MCU** | **STM32F407VGT6** (LQFP100) | Cortex-M4 168MHz，1MB Flash / 192KB RAM，工业温宽 -40~+85℃，内置 100M 以太网 MAC 及多路 SPI/USART，FreeRTOS + LwIP 长期运行稳定，供货周期可控 | STM32H743（性能过剩且单价偏高）；无线类 SoC（原生工业外设数量与抗强干扰余量不足） |\n| **以太网 PHY** | **YT8512C**（Pin-to-Pin 兼容 LAN8720A） | 工业级 -40~+85℃，RMII 接口节省 IO，ESD 与工业交换机兼容性良好，国产现货供应稳定 | W5500（SPI 带宽及硬件 Socket 数量在多连接并发场景下受限） |\n| **热电偶采集** | **4× MAX31856MUD+** + 数字隔离 **2× CA-IS3741** | 支持 K 型 0~460℃（19-bit ADC），内置冷端补偿与 50Hz/60Hz 工频陷波，支持热电偶开路、对地/对电源短路及超温硬件中断 | MAX6675（停产风险且缺负温/故障细化）；分立运放 + MCU ADC（零点温漂与共模抑制度难满足长期免校准要求） |\n| **隔离 RS485** | **2× CA-IS3092W** | 单芯片集成 2.5kVrms 信号隔离与隔离 DC-DC 电源，CMTI > 100kV/µs，收发器自带热关断与失效保护 | 分立光耦 + SP3485 + 独立电源模块（占用隔离带面积大，器件数量多） |\n| **数字输入光耦** | **TLP291-4 / EL357N**（双向 LED 型） | 隔离耐压 ≥ 3.75kVrms，支持 24V 湿接点同时兼容 NPN/PNP 现场传感器接入 | 电阻分压直接接入（无隔离，现场误接线或浪涌直接损毁主控） |\n| **数字输出驱动** | **TLP291-4 + ULN2803A + 欧姆龙 G5NB-1A-E-24DC** | 光耦隔离后由达林顿阵列驱动 24V 继电器，触点额定 5A/250VAC，适合驱动柜内中间继电器/SSR | 直接三极管驱动（无隔离，继电器关断反电动势易耦合至逻辑地） |\n| **相机硬触发** | **TLP2361**（或 6N137） | 10Mbps 高速光耦，传播延迟 \u003c 100ns，满足出料间隙微秒级精准触发 | 普通 PC817（开关延迟数十微秒，时序抖动大） |\n| **一级宽压降压** | **LMR14030SDDAR** | 输入耐压 **40V**，最大输出 3.5A，可覆盖 24V 工业浪涌经 TVS 钳位后的峰值电压（~36V） | 28V 耐压消费级 Buck（工业浪涌测试易击穿） |\n| **掉电存储与时钟** | **FM24CL64B** (FRAM) + **RX8025T** (RTC) | FRAM 无写入延时且支持 10^14 次擦写，适合高频工艺状态保存；RX8025T 内置温补晶振，高低温走时漂移小 | AT24C64 EEPROM（写周期长且擦写次数有限，掉电瞬间易损坏扇区） |\n| **外部看门狗** | **SP706SEN** | 独立 1.6s 硬件看门狗定时器与电源电压监控，确保异常死机时强制复位并切断输出 | 仅使用 MCU 内部 IWDG（时钟/供电极端异常时独立监控裕量不足） |\n\n---\n\n## 3. 五域隔离电源树与功耗预算\n\n| 电源轨 | 标称电压 | 转换/来源芯片 | 所属地平面 | 额定输出 / 典型负载 / 峰值 | 供电对象 |\n| :--- | :---: | :--- | :--- | :---: | :--- |\n| `VIN_24V_FIELD` | 24.0V | 外部 DC24V 经保险+防反接+TVS+共模滤波 | `GND_24V` | 1.5A / 320mA / 550mA | 8 路继电器线圈、相机触发次级、现场 DI 公共回路 |\n| `VCC_5V_SYS` | 5.0V | LMR14030 (40V 宽压 Buck) | `GND_DIG` | 3.0A / 580mA / 950mA | 二级 3.3V 降压及各隔离 DC-DC 原边输入 |\n| `VDD_3V3_DIG` | 3.3V | SY8089 / TPS54202 | `GND_DIG` | 1.5A / 260mA / 420mA | STM32F407、YT8512C、FRAM、RTC、看门狗、光耦原边 |\n| `VDD_3V3_TC_ISO` | 3.3V | B0505S-1WR3 + SGM2036-3.3 (低噪 LDO) | `GND_TC_ISO` | 100mA / 22mA / 35mA | 4× MAX31856 及隔离器副边 |\n| `VCC_5V_485_1` | 5.0V | CA-IS3092W 内置隔离电源 (#1) | `GND_485_1` | 100mA / 35mA / 65mA | RS485-1（气体传感器总线侧） |\n| `VCC_5V_485_2` | 5.0V | CA-IS3092W 内置隔离电源 (#2) | `GND_485_2` | 100mA / 35mA / 65mA | RS485-2（变频器总线侧） |\n\n- **整板功耗核算**：按 24V 满载输入折算，典型功耗约 `10.6W`，全输出吸合峰值功耗约 `14.1W`（满足 PRD ≤ 15W 指标）。\n\n---\n\n## 4. 主控引脚分配表（STM32F407VGT6 LQFP100）\n\n| 功能分组 | MCU 引脚 | 网络名 (Net Name) | 复用功能 (AF) | 外部上下拉与电气备注 |\n| :--- | :--- | :--- | :--- | :--- |\n| **以太网 RMII** | `PA1` | `ETH_RMII_REF_CLK` | AF11 | 50MHz 时钟输入，源端串 33Ω 阻尼 |\n| **以太网 RMII** | `PA2`, `PC1` | `ETH_MDIO`, `ETH_MDC` | AF11 | `MDIO` 接 1.5kΩ 上拉至 `VDD_3V3_DIG` |\n| **以太网 RMII** | `PA7`, `PC4`, `PC5` | `ETH_CRS_DV`, `ETH_RXD0/1` | AF11 | 50Ω 单端阻抗参考 |\n| **以太网 RMII** | `PB11`, `PB12`, `PB13` | `ETH_TX_EN`, `ETH_TXD0/1` | AF11 | 串 33Ω 源端匹配 |\n| **以太网复位** | `PD8` | `ETH_PHY_RST` | GPIO_Out | 低电平复位，10kΩ 上拉 |\n| **热电偶 SPI1** | `PA5`, `PA6`, `PB5` | `SPI1_SCK`, `SPI1_MISO`, `SPI1_MOSI` | AF5 | `SPI1_MOSI` 映射至 `PB5` 避开 `PA7`；经 CA-IS3741 隔离 |\n| **热电偶片选/中断** | `PE2`, `PE3`, `PE4`, `PE5`, `PE6` | `TC_CS1~4`, `TC_FAULT_INT` | GPIO | CS1=一区，CS2=二区，CS3=介质，CS4=出料；`PE6` 外部中断输入 |\n| **隔离 RS485-1** | `PD5`, `PD6`, `PD4` | `USART2_TX/RX`, `RS485_1_DE` | AF7 / GPIO | `PD4` 接 10kΩ 下拉（默认接收态） |\n| **隔离 RS485-2** | `PC10`, `PC11`, `PC12` | `USART3_TX/RX`, `RS485_2_DE` | AF7 / GPIO | `PC12` 接 10kΩ 下拉（默认接收态） |\n| **8 路隔离 DI** | `PD0`, `PD1`, `PD2`, `PD3`, `PD9`, `PD10`, `PD11`, `PD12` | `DI1_ESTOP`, `DI2_AUTO`, `DI3_INLET_POS`, `DI4_VFD_ERR`, `DI5_OVERTEMP`, `DI6_OUTLET_FB`, `DI7_DUST_FB`, `DI8_RES` | GPIO_In / EXTI | 光耦集电极开路输出，10kΩ 上拉 + 10nF 硬件滤波；`PD0`/`PD9` 配置边沿中断 |\n| **8 路隔离 DO** | `PE7` ~ `PE14` | `DO1_INLET`, `DO2_HEAT`, `DO3_DUST`, `DO4_OUTLET`, `DO5_CAM_PWR`, `DO6_NIR_PWR`, `DO7_GAS_PWR`, `DO8_ALARM` | GPIO_Out | **全部配置 10kΩ 下拉至 `GND_DIG`**，确保上电及复位期间继电器处于断开态 |\n| **相机硬触发** | `PE15` | `CAM_TRIG_OUT` | GPIO_Out | 驱动 TLP2361 高速光耦，10kΩ 下拉 |\n| **存储与时钟** | `PB6`, `PB7` | `I2C1_SCL`, `I2C1_SDA` | AF4 | 4.7kΩ 上拉；7-bit 地址：`FM24CL64B = 0x50`，`RX8025T = 0x32` |\n| **硬件看门狗** | `PB0` | `WDI` | GPIO_Out | 串联 2-Pin 跳线帽接入 SP706 `WDI` 引脚（烧录时可断开） |\n| **调试与扩展** | `PA9/PA10`, `PA13/PA14`, `PB8/PB9`, `PC0/2/3` | `UART1_DBG`, `SWD`, `CAN1_RES`, `LED_RUN/ETH/ERR` | AF7 / SWD / AF9 | `BOOT0` 接 10kΩ 下拉并预留跳线；外部主晶振 25MHz 接 `PH0/PH1` |\n\n---\n\n## 5. 初版核心 BOM 成本估算\n\n| 物料分组 | 主要器件 | 数量 | 工程样品参考价 (¥) | 500+ 批量参考价 (¥) |\n| :--- | :--- | :---: | :---: | :---: |\n| 主控与监控 | STM32F407VGT6、SP706、FM24CL64B、RX8025T、25MHz/50MHz 晶振 | 1 套 | 58.0 | 32.0 |\n| 工业以太网 | YT8512C、集成变压器工业 RJ45 (HR911105A)、ESD 阵列 | 1 套 | 22.0 | 11.5 |\n| 4 路隔离测温 | 4× MAX31856MUD+、2× CA-IS3741、B0505S-1WR3、SGM2036-3.3 | 1 套 | 135.0 | 76.0 |\n| 2 路隔离 RS485 | 2× CA-IS3092W、GDT、PTC、SM712、拨码开关 | 1 套 | 48.0 | 26.0 |\n| 隔离 IO 与触发 | 双向光耦阵列、ULN2803A、8× G5NB-24DC 继电器、TLP2361 | 1 套 | 62.0 | 34.0 |\n| 电源与前端防护 | LMR14030、SY8089、PMOS 防反接、共模电感、SMBJ33A、功率电感 | 1 套 | 28.0 | 15.0 |\n| 接插件/板材/加工 | 凤凰插拔端子、4 层沉金 PCB、SMT 贴片、三防漆、DIN 导轨外壳 | 1 套 | 115.0 | 58.0 |\n| **合计** | — | — | **¥468.0** | **¥252.5** |\n\n---\n\n## 6. 方案评审冻结清单\n- [x] 五域电源隔离拓扑及峰值功耗（14.1W \u003c 15W）审核通过\n- [x] STM32F407VGT6 Pinmux 及 I2C 地址表核查无复用与地址冲突\n- [x] 全部关键 IC（STM32F407 / YT8512C / MAX31856 / CA-IS3092W / LMR14030）确认处于量产状态且有二级替代渠道\n- [x] 批量 BOM 成本（¥252.5）满足 PRD ≤ ¥260 目标，准予进入原理图详细设计阶段\n","LLD":"# RoastCtrl-M1 详细电路与 PCB 约束规范（LLD）\n\n| 属性 | 内容 |\n| :--- | :--- |\n| **文档编号** | RC-M1-LLD-003 |\n| **项目代号** | RoastCtrl-M1（中药饮片智能炒炙控制系统） |\n| **文档版本** | V1.0 |\n| **文档状态** | 已评审冻结 |\n| **适用对象** | 原理图设计、PCB Layout、工艺制造（DFM）、硬件测试 |\n| **前置引用** | 《RC-M1-HDS-002 硬件总体方案与规格书 V1.0》 |\n\n## 修订记录\n\n| 版本 | 日期 | 修改摘要 |\n| :--- | :--- | :--- |\n| V0.1 | 2026-03-20 | 制定关键子电路参数规范、4 层叠层与五分区隔离规则 |\n| V1.0 | 2026-03-24 | 补齐热电偶等温区布局要求、DFM/DFT 规范与 72 小时拷机验收标准 |\n\n---\n\n## 1. 关键子电路详细设计规范\n\n### 1.1 DC 24V 电源输入防护电路\n- 器件拓扑顺序必须严格遵循：`接线端子 → 2A 快熔/自恢复保险 → PMOS 防反接电路（含 15V 稳压管保护 Vgs）→ TVS (SMBJ33A) → 工业共模扼流圈 → π 型滤波（100µF/50V 铝电解 + 10µF/50V X7R + 0.1µF/50V X7R）→ LMR14030`。\n- `LMR14030` 功率回路要求：输入陶瓷电容额定耐压 ≥ 50V（X7R）；功率电感饱和电流 `Isat ≥ 5.5A`（≥ 1.8× 峰值电流）；续流二极管选用 40V/5A 肖特基（如 SS54）。\n\n### 1.2 K 型热电偶测温前端电路\n- 每路 `T+ / T-` 输入端配置二级 RC 差模/共模抗射频滤波：串联 `100Ω (1%, 0603)` 限流电阻 + 差模电容 `0.1µF` + 对 `GND_TC_ISO` 共模电容 `10nF` + 低漏电双向 ESD（`PESD5V0S1BA`，漏电流 \u003c 100nA）。\n- **电容介质强制约束**：上述差模与共模滤波电容必须选用 **C0G / NP0** 材质，禁止使用 X7R/Y5V，避免温度漂移与压电效应引入微伏级测温误差。\n- `MAX31856` 的 `FAULT` 引脚采用开漏线与连接，汇总后经数字隔离器 `CA-IS3741` 接入 MCU `PE6`。\n\n### 1.3 RS485 三级防护与总线偏置电路\n- 两路隔离 RS485 接口端器件排列顺序：`接线端子 → 气体放电管 GDT (90V, 2kA) → 自恢复保险 PTC (100mA/60V) → 非对称专用 TVS (SM712, -7V/+12V) → CA-IS3092W (A/B)`。\n- 每路 RS485 预留 1 颗 `120Ω (1/4W)` 终端匹配电阻，通过 1 位拨码开关控制接入/断开；同时配置 `4.7kΩ` 总线上拉（A 至 `VCC_5V_485`）与下拉（B 至 `GND_485`）偏置电阻，保证总线空闲态电平稳定。\n- 接口屏蔽地（`SHLD`）单独接至机壳大地 `PE` 端子，禁止直接短接至逻辑地 `GND_DIG`。\n\n### 1.4 隔离 DI / DO 与硬件安全联锁电路\n- **DI 回路**：24V 输入经 `4.7kΩ (1/4W)` 限流电阻 + `100nF` 滤波电容驱动双向光耦原边（工作电流约 4.5mA）；副边集电极接 `10kΩ` 上拉至 `VDD_3V3_DIG` 并并联 `10nF` 退耦电容接入 MCU。\n- **DO 回路**：MCU 引脚经 `10kΩ` 下拉电阻接光耦原边；副边经 `ULN2803A` 驱动 24V 继电器线圈（ULN2803A 内部续流端 `COM` 必须接至 `VIN_24V_FIELD` 吸收关断反电动势）。\n- **急停与超温硬件联锁**：`DO1`（进料）、`DO2`（加热）的继电器输出公共端 `COM` 由外部安全继电器常开触点供电，拍下物理急停按钮或触发机械超温开关时直接切断执行器电源回路，独立于 MCU 运行状态。\n\n---\n\n## 2. PCB 叠层与物理工艺参数\n\n| 参数项 | 规格要求 |\n| :--- | :--- |\n| **板外形与厚度** | `145mm × 90mm`，4 层板，成品板厚 `1.6mm ±10%` |\n| **基材与表面处理** | FR-4（高 Tg ≥ 170℃），沉金（ENIG，金厚 1~2µ\"） |\n| **铜厚** | 外层（L1 / L4）`1oz`，内层（L2 / L3）`0.5oz` 或 `1oz` |\n| **阻焊与三防** | 绿色油墨；组装测试完成后整板喷涂丙烯酸/聚氨酯三防漆（端子、拨码、测试点及安装孔屏蔽） |\n\n**4 层标准叠层结构**：\n- **L1 (Top)**：主元器件面 + 关键信号走线（RMII、SPI1、热电偶差分输入、RS485）\n- **L2 (Inner1)**：完整 `GND_DIG` 参考地平面（各隔离带下方全层挖空，禁止跨区铺铜）\n- **L3 (Inner2)**：电源分割平面（`VCC_5V_SYS`、`VDD_3V3_DIG`、`VIN_24V_FIELD` 独立区域）+ 低速控制线\n- **L4 (Bottom)**：辅助贴片、测试点、次要走线及局部地平面\n\n---\n\n## 3. PCB 布局与布线约束清单\n\n### 3.1 分区布局与物理隔离带约束\n整板划分为 5 个独立电气分区，任意相邻隔离区之间必须保留 **≥ 2.5mm 净空隔离带**（`L1~L4` 全层禁布铜皮、走线与过孔，仅允许隔离芯片、光耦、隔离电源及网络变压器垂直跨越）：\n\n1. **逻辑核心区（`GND_DIG`）**：位于主板中部，集中放置 STM32F407、25MHz/50MHz 晶振、FM24CL64B、RX8025T、SP706 及 YT8512C 逻辑侧。\n2. **24V 现场 IO 与继电器区（`GND_24V`）**：沿下边缘端子集中排列，与逻辑区及热电偶区保持最大物理距离。\n3. **热电偶隔离模拟区（`GND_TC_ISO`）**：位于上边缘远离电源芯片的一角；**4 颗 MAX31856 必须紧靠热电偶接线端子放置（间距 ≤ 8mm），芯片与端子焊盘之间铺设独立等温覆铜（Isothermal Zone），周边 15mm 内严禁放置 DC-DC、功率电感、继电器等发热器件**，确保冷端温度测量准确。\n4. **两路 RS485 隔离区（`GND_485_1` / `GND_485_2`）**：紧靠对应接口端子，两路之间同样保留 ≥ 2.5mm 隔离带；GDT/PTC/TVS 防护链沿信号流向直线布局。\n5. **以太网次级接口区（`PGND / PE`）**：RJ45 集成变压器下方 `L1~L4` 全层挖空无铜；`PGND` 通过 `1nF/2kV` 安规高压电容并联 `1MΩ` 电阻单点接至 `GND_DIG`，并经金属定位孔可靠接入机壳大地 `PE`。\n\n### 3.2 关键信号走线约束表\n\n| 信号组 | 阻抗控制 | 线宽 / 线距 / 等长约束 | 布线与屏蔽细则 |\n| :--- | :--- | :--- | :--- |\n| **以太网差分 (TX± / RX±)** | 差分 **100Ω ±10%** | 对内等长误差 **≤ 50mil**，总长 ≤ 50mm | 紧邻 L2 完整参考地，过孔 ≤ 2 个，45° 折线 |\n| **RMII 50MHz 信号** | 单端 **50Ω ±10%** | 组内等长误差 **≤ 150mil**，总长 ≤ 60mm | `REF_CLK` 两侧包地并打密集地过孔，源端串 33Ω |\n| **热电偶输入 (T+ / T-)** | 对称伪差分 | 线宽 8~10mil，严格等长并行，总长 **≤ 15mm** | 两侧加 `GND_TC_ISO` 包地保护，禁止跨平面分割 |\n| **隔离 SPI1 总线** | 单端 50Ω 参考 | 总长 ≤ 80mm，远离继电器和开关节点 | 原/副边走线严格归属各自地平面，禁止绕行隔离带 |\n| **RS485 差分 (A / B)** | 差分 **120Ω** 参考 | 线宽 ≥ 10mil，紧耦合并行走线 | 防护器件严格按“端子→GDT→PTC→TVS→IC”串联，严禁走线先过 IC 再回接保护管 |\n| **功率与继电器触点** | 低阻抗载流 | `24V` 主干 ≥ **40mil**；继电器输出触点 ≥ **60mil** | 继电器常开/公共触点间爬电距离 ≥ 2.5mm，必要时铣 1.5mm 工艺隔离槽；Buck 开关节点 `SW` 铜皮面积最小化，正下方 L2 禁走敏感信号 |\n\n---\n\n## 4. DFM（可制造性）与 DFT（可测性）规范\n\n### 4.1 DFM 制造底线\n- 最小线宽/线距：常规区域 ≥ `6mil / 6mil`，LQFP100 出线局部允许 `5mil / 5mil`。\n- 过孔规范：常规过孔 `0.3mm / 0.6mm`，局部高密区允许 `0.25mm / 0.5mm`，禁止在 IC 焊盘上直接打孔（盘中孔需额外工艺确认）。\n- 封装统一性：常规阻容优先采用 `0603`（局部高密处 `0402`），高压/功率电容采用 `0805 / 1206`；95% 以上贴片件布置在 Top 面，降低双面回流焊成本。\n- 工艺边与定位：拼板预留 5mm 工艺边、4× Ø3.0mm 定位孔及对角 3 个 Ø1.0mm Mark 点；丝印清晰标注所有端子引脚定义（`24V/0V/PE`、`A+/B-/SHLD`、`T1+/T1-` 等）及极性方向。\n\n### 4.2 DFT 测试与调试预留\n- 所有电源轨（`VIN_24V_FIELD`、`VCC_5V_SYS`、`VDD_3V3_DIG`、`VDD_3V3_TC_ISO`、`VCC_5V_485_1/2`）均预留 Ø1.0mm 测试点，并串联 `0Ω (0805)` 调试隔离电阻，便于首版分轨上电定位故障。\n- 预留标准 4-Pin `SWD` 烧录口、3-Pin `UART1_DBG` 调试口及硬件看门狗 `WDI` 跳线帽。\n\n---\n\n## 5. 投板评审与回板验收标准（Bring-up）\n\n### 5.1 投板前 Review 检查单\n- [ ] 原理图 ERC 与 PCB DRC 零报错，所有未连接引脚已加 `No-ERC` 标识。\n- [ ] 核查全部极性电容、二极管、光耦、IC 1 脚丝印方向及插拔端子防呆朝向。\n- [ ] 导出 3D STEP 模型与 DIN 导轨外壳进行装配干涉核查（重点检查继电器、电解电容、RJ45 及插拔端子限高）。\n- [ ] 输出完整归档文件包：`Gerber + 钻孔文件 + 生产 BOM（含厂商标准料号）+ 坐标文件 (CPL) + 装配图`。\n\n### 5.2 回板调试与工业验收流程\n\n| 验收阶段 | 测试项目 | 合格判定标准 |\n| :--- | :--- | :--- |\n| **1. 静态与绝缘** | 各电源轨对各自地阻抗测量；隔离域间绝缘电阻测试 | 无短路；500V 兆欧表测逻辑地与 24V/485/热电偶隔离地之间绝缘电阻 **> 100MΩ** |\n| **2. 分轨上电** | DC 24V 限流 300mA 上电，示波器测各轨电压与纹波 | 电压偏差 ≤ ±3%；`VDD_3V3_DIG` 纹波 ≤ 40mVpp，`VDD_3V3_TC_ISO` 纹波 ≤ 15mVpp |\n| **3. 安全联锁** | 看门狗超时复位测试；物理急停与二级超温硬切断测试 | 断开 `WDI` 跳线后 1.6s ±20% 内复位且全部 DO 断开；MCU 断电或死机时拍急停，外部执行器可靠失电 |\n| **4. 采集与总线** | 4 路热电偶标准源标定（50/200/350/460℃）；断偶测试；以太网/RS485/相机触发测试 | 测温误差 ≤ ±1.5℃，拔偶即报故障；TCP 50ms 通信、Modbus-RTU/TCP 零错帧；触发延迟 \u003c 10µs |\n| **5. 现场满载烤机** | 接入变频器（0~50Hz 频繁启停）+ 继电器高频吸合 + 满速通信连续运行 **72 小时** | 72h 内零复位、零看门狗触发、零通信丢包、板面关键芯片温升 ≤ 30℃ |\n"}</script>
+<style>
+:root{--sidebar-w:194px;--chat-w:clamp(300px,28vw,385px)}
+.artifact-tabs button{padding:0 9px}
+#outlineNav{align-items:center;flex-wrap:wrap;gap:4px;padding:10px}
+#outlineNav button{font-size:12px;padding:6px 9px;background:none}
+#outlineNav .active{color:var(--accent);background:#253b34}
+#docScroll{display:flex;flex-direction:column}
+.doc-editor{flex:1;min-height:0;line-height:1.9;font-size:13px;background:#191c1f;overflow-wrap:anywhere}
+.graph{padding:20px;overflow:auto;background:radial-gradient(#34383a 1px,transparent 1px) 0 0/18px 18px;flex:1}
+.graph button{white-space:normal;text-align:left;padding:10px 12px;color:#dde9e6;background:#222b2c;border:1px solid #3e5351;line-height:1.65}
+.graph button:hover,.graph button.active{border-color:var(--accent);color:var(--accent)}
+.graph h3{color:#aabbb7;font-size:12px;margin:18px 0 8px}
+.edge{display:grid;grid-template-columns:1fr 25% 1fr;align-items:center;margin-bottom:9px}
+.edge span{text-align:center;color:#80c9b2;font-size:11px}
+.edge button{width:100%}
+.branch{margin:7px 0 0 18px;padding-left:16px;border-left:1px solid #5b9986}
+.branch button{display:block;margin:6px 0}
+#docScroll .doc-inner{width:100%;padding:14px;overflow:auto;flex:1}
+#docScroll .table-wrap{overflow:visible;border:none}
+#docScroll th{position:sticky;top:-14px}
+#docScroll td{font-size:12px;min-width:72px}
+.find{background:#202628;border:1px solid #424e50;padding:8px;border-radius:6px;width:100%;margin-bottom:8px}
+#canvasArea{flex:1;overflow:auto;text-align:center;background:#121619}
+#canvasArea img{width:100%}
+#docToolbar{min-height:42px}
+@media(max-width:760px){body{height:100dvh;overflow:hidden}.workspace{min-height:0}.chat{height:36%;flex:none}.artifact{height:64%}.composer textarea{min-height:36px;height:38px}.compose-footer,.pane-head{display:none}.compose{padding:5px}.artifact-tabs{height:36px}.messages{padding:8px}.message{margin-bottom:6px}}
+</style>
+<script src="exceljs.min.js"></script>
+<script>
+const $ = id=>document.getElementById(id)
+const original=JSON.parse($('source-data').textContent)
+const docs={...original}
+const keys=Object.keys(docs)
+const names=['源文件','系统架构','电源树','引脚分配','BOM','Layoout','关联影响','编辑','原理图','组件','3D']
+let key='HDS', page=1, live=false, shots={}, quote='', saving=false
+const dirty=k=>docs[k]!==original[k]
+function element(tag,text='',cls=''){
+  const node=document.createElement(tag)
+  node.className=cls
+  node.textContent=text
+  return node
+}
+function button(text,run,cls=''){
+  const node=element('button',text,cls)
+  node.onclick=run
+  return node
+}
+async function api(path,data={}){
+  const response=await fetch('/'+path,{method:'POST',headers:{'X-Studio':'1'},body:JSON.stringify(data)})
+  const result=await response.json()
+  if(!response.ok) throw Error(result.error||'服务不可用')
+  return result
+}
+function notify(text){
+  $('toast').textContent=text
+  $('toast').hidden=false
+  clearTimeout(notify.timer)
+  notify.timer=setTimeout(()=>$('toast').hidden=true,4500)
+}
+function message(text,user=false){
+  const node=element('article','',user?'message user':'message agent')
+  if(!user)node.append(element('b','✳  HWK Agent','green'))
+  node.append(element('p',text))
+  $('messages').append(node)
+  $('messages').scrollTop=$('messages').scrollHeight
+  return node
+}
+function status(){
+  pane.querySelectorAll('[data-file]').forEach(b=>b.classList.toggle('modified',dirty(b.dataset.file)))
+  $('saveLabel').textContent=(live?'已连接源目录':'内嵌副本')+(keys.some(dirty)?' · 有未保存修改':'')
+  $('docFooterStatus').textContent=keys.filter(dirty).join(' / ')+(keys.some(dirty)?' 待保存':'')
+  $('tabs').firstChild.textContent='文件'+(keys.some(dirty)?' •':'')
+  if($('saveSource'))$('saveSource').disabled=!dirty(key)||saving
+}
+async function save(){
+  if(saving||!dirty(key))return
+  const k=key,text=docs[k]
+  if(!live)return download()
+  saving=true
+  status()
+  try{
+    await api('save',{key:k,original:original[k],text})
+    original[k]=text
+    notify(k+' 源文件已保存')
+  }catch(error){notify(error.message)}
+  finally{saving=false;status()}
+}
+function download(){
+  const a=element('a')
+  a.href=URL.createObjectURL(new Blob([docs[key]],{type:'text/markdown;charset=utf-8'}))
+  a.download='RoastCtrl-M1-'+key+'.md'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+const pane=$('docScroll'), tools=$('docToolbar')
+function openView(index,k=key,search=''){
+  observer?.disconnect()
+  const graph=[1,2,3].includes(index)
+  document.body.classList.remove('chatFull')
+  $('clearContext').click()
+  page=index
+  key=[1,2,3,4,9].includes(index)?'HDS':k
+  $('tabs').replaceChildren(...[[0,'文件'],[1,'架构图'],[8,'原理图'],[9,'组件'],[3,'引脚'],[4,'BOM'],[5,'Layoout'],[10,'3D'],[6,'关联影响']].map(([id,name])=>
+    button(name,()=>{if(id===0)pane.classList.remove('foldFiles');openView(id)},id===(index===2?1:index===7?0:index)?'active':'')),
+    element('span','','grow'),expand('docFull'))
+  $('outlineNav').hidden=!graph||index===3
+  $('outlineNav').replaceChildren(...[1,2].map(i=>button(names[i],()=>openView(i),i===index?'active':'')))
+  tools.replaceChildren(element('b',page?names[page]:key+'.md'),element('span','','grow'))
+  pane.replaceChildren()
+  pane.scrollTop=0
+  $('docSource').textContent=[5,8,10].includes(page)?'嘉立创 EDA · 只读快照':page===6?'PRD → HDS → LLD':key+' · Markdown'
+  if(index===0||index===7){
+    tools.prepend(button('☷ 文件',()=>pane.classList.toggle('foldFiles')))
+    tools.children[1].textContent=key+'.md'
+  }
+  pane.classList.toggle('fileMode',index===0||index===7)
+  if(index===0&&!search){
+    preview()
+  }else if(index===0||index===7){
+    page=0
+    tools.append(button('阅读',()=>openView(0)))
+    const editor=element('textarea','','doc-editor')
+    editor.value=docs[key]
+    editor.spellcheck=false
+    editor.setAttribute('aria-label',key+' Markdown')
+    editor.oninput=()=>{docs[key]=editor.value;status()}
+    editor.onselect=()=>{
+      quote=editor.value.slice(editor.selectionStart,editor.selectionEnd).trim()
+      $('contextTag').hidden=!quote
+      $('contextText').textContent=key+' · '+quote.slice(0,34)
+    }
+    const write=button(live?'保存':'下载副本',save,'primary')
+    write.id='saveSource'
+    tools.append(button('导出',download),write)
+    pane.append(editor)
+    const pos=search?docs[key].indexOf(search):-1
+    if(pos>=0){
+      editor.focus()
+      editor.value=docs[key].slice(0,pos)
+      editor.style.height='1px'
+      const mirror=editor.cloneNode()
+      mirror.style.cssText='position:absolute;visibility:hidden;height:1px;flex:none;width:'+editor.offsetWidth+'px'
+      mirror.value=editor.value
+      pane.append(mirror)
+      const top=mirror.scrollHeight
+      mirror.remove()
+      editor.value=docs[key]
+      editor.setSelectionRange(pos,pos+search.length)
+      editor.scrollTop=top-editor.clientHeight/3
+    }
+  }else if(index===4)spreadsheet()
+  else if([5,8,10].includes(index))canvas(index)
+  else if(index===6)impact()
+  else{
+    tools.append(button('定位源文件 ↗',()=>openView(0,'HDS',index===9?'| 子系统':['','flowchart','| 电源轨','| 功能分组','| 物料分组'][index])))
+    if(index<=3)architecture()
+    else tableView(index)
+  }
+  if(page===0){
+    const list=element('aside','','fileList')
+    list.append(button('项目文件    ×',()=>pane.classList.add('foldFiles')))
+    for(const id of keys){
+      const link=button(id+'.md',()=>openView(index===7||search?7:0,id),id===key?'chosen':'')
+      link.dataset.file=id
+      link.append(element('small',({PRD:'产品需求',HDS:'总体方案',LLD:'详细设计'})[id]))
+      list.append(link)
+    }
+    list.append(button('BOM.xlsx',()=>openView(4)))
+    pane.prepend(list)
+    if(!$('saveSource')){
+      const saveBtn=button(live?'保存':'下载',save,'primary')
+      saveBtn.id='saveSource'
+      tools.append(saveBtn)
+    }
+  }
+  status()
+}
+let selectedNode='TC', nodeAnswer=''
+let camera=null
+let observer
+function architecture(){
+  const power=page===2, pins=page===3
+  const lines=docs.HDS.split('\n')
+  function rows(header){
+    const start=lines.findIndex(l=>l.startsWith('| '+header))
+    const list=[]
+    if(start>=0)for(let i=start+2;lines[i]?.startsWith('|');i++){
+      const raw=lines[i]
+      list.push({raw,cell:raw.split('|').slice(1,-1).map(s=>s.replace(/[*\x60]/g,'').trim())})
+    }
+    return list
+  }
+  const parts=rows('子系统'), rails=rows('电源轨'), assignments=rows('功能分组')
+  const labels={}, edges=[]
+  const mermaid=docs.HDS.split('\x60\x60\x60mermaid')[1]?.split('\x60\x60\x60')[0]||''
+  for(const raw of mermaid.split('\n')){
+    const str=raw.replace(/(\w+)\["([^"]+)"\]/g,(_,id,name)=>{
+      labels[id]=name
+      return id
+    })
+    const m=str.trim().match(/^(\w+)\s*(<?-->)(?:\|([^|]+)\|)?\s*(\w+)/)
+    if(!m)continue
+    const [,a,arrow,signal,b]=m
+    const from=a==='ISO_485'?b+'_P':a
+    const targets=b==='CORE'?['MCU','WDT','MEM','PHY']:b==='ISO_485'?['R485_1_P','R485_2_P']:[b]
+    for(const to of targets)edges.push({from,to,signal,arrow,raw})
+  }
+  if(!edges.length){pane.append('HDS 中未找到架构连接，请检查 Mermaid 源码。');return}
+  const railMap={F24:'VIN_24V_FIELD',BUCK5:'VCC_5V_SYS',DIG33:'VDD_3V3_DIG',ISO_TC:'VDD_3V3_TC_ISO',R485_1_P:'VCC_5V_485_1',R485_2_P:'VCC_5V_485_2'}
+  const devices={
+    WDT:['看门狗','外部看门狗',/看门狗/],MEM:['存储与时钟','掉电存储与时钟',/存储/],
+    PHY:['以太网','以太网 PHY',/以太网/],TC:['热电偶','热电偶采集',/热电偶/],
+    R485_1:['气体传感器','隔离 RS485',/RS485-1/],R485_2:['变频器','隔离 RS485',/RS485-2/],
+    DI:['数字输入','数字输入光耦',/隔离 DI/],DO:['数字输出','数字输出驱动',/隔离 DO/],
+    CAM:['相机触发','相机硬触发',/相机/],MCU:['主控','主控 MCU',/./],
+    BUCK5:['降压','一级宽压降压'],DBG:['调试与扩展','',/调试/]
+  }
+  const positions={IN24:[0,255],BUCK5:[0,385],DIG33:[1,119],ISO_TC:[1,258],R485_1_P:[1,336],R485_2_P:[1,414],F24:[1,554],MCU:[2,196],NET:[4,126]}
+  ;['WDT','MEM','PHY','TC','R485_1','R485_2','DI','DO','CAM','DBG'].forEach((id,i)=>{
+    positions[id]=[3,i*69]
+  })
+  if(assignments.some(r=>/调试/.test(r.cell[0])))edges.push({from:'MCU',to:'DBG',signal:'SWD / UART'})
+  if(rails.find(r=>r.cell[0]===railMap.F24)?.cell[5].includes('相机'))edges.push({from:'F24',to:'CAM'})
+  const frame=element('div','','mapFrame'),stage=element('div','','mapStage'),info=element('aside','','mapInfo')
+  const plane=element('div','','mapPlane')
+  const linkSvg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  linkSvg.setAttribute('width','1000')
+  linkSvg.setAttribute('height','700')
+  plane.append(linkSvg)
+  stage.append(plane)
+  frame.append(stage,info)
+  pane.append(frame)
+  const nodes={}
+  for(const [id,[column,y]] of Object.entries(positions)){
+    const device=devices[id],rail=rails.find(r=>r.cell[0]===railMap[id])
+    const part=parts.find(r=>r.cell[0]===device?.[1])
+    const group=assignments.filter(r=>device?.[2]?.test(r.cell[0]))
+    const title=rail?.cell[0]||part?.cell[1].split(/（| \(| \+ | \/ /)[0]||labels[id]?.split('(')[0]||device?.[0]||id
+    const color=rail||id==='IN24'?'#efb869':id==='MCU'?'#6ee5ba':id==='NET'||id==='DBG'?'#aa9bea':'#43cddd'
+    const node=button('',()=>{selectedNode=id;inspect() },'mapNode')
+    const x=column*202
+    node.style.cssText='left:'+x+'px;top:'+y+'px;--tone:'+color
+    const text=labels[id]||rail?.cell[2]||title
+    node.title=text
+    const tag=rail?rail.cell[1]+' · '+rail.cell[3]:device?.[0]|| (id==='NET'?'以太网终端':'电源输入')
+    node.append(element('small',tag),element('b',/^R485_[12]$/.test(id)?title.replace(/^2× /,''):title))
+    if(pins&&group.length&&id!=='MCU'){
+      const pinText=group.map(r=>r.cell[1]).join(', ')
+      const list=pinText.split(', ')
+      node.lastChild.textContent=list.length>3?list.slice(0,2).join(', ')+' +'+(list.length-2):pinText.replaceAll(', ',',')
+      node.title=title+' · '+pinText
+    }
+    plane.append(node)
+    nodes[id]={node,x,y:y+27,text,part,group,rail,title}
+  }
+  const links=[]
+  for(const edge of edges){
+    const a=nodes[edge.from],b=nodes[edge.to]
+    if(!a||!b)continue
+    const supply=!!railMap[edge.from]||edge.from==='IN24'
+    const path=document.createElementNS(linkSvg.namespaceURI,'path')
+    const left=a.x>b.x?b:a,right=left===a?b:a
+    const x=left.x+160, end=right.x, mid=(x+end)/2
+    let d='M'+x+' '+left.y+' C'+mid+' '+left.y+' '+mid+' '+right.y+' '+end+' '+right.y
+    if(a.x===b.x)d='M80 '+(a.y+27)+' V'+(b.y-27)
+    if(supply&&end-x>160){
+      const lane=edge.from==='DIG33'?left.y-32:left.y
+      d='M'+x+' '+left.y+' C'+(x+32)+' '+left.y+' '+(x+18)+' '+lane+' '+(x+46)+' '+lane+' H'+(end-38)+' Q'+(end-18)+' '+lane+' '+(end-18)+' '+((right.y+lane)/2)+' T'+end+' '+right.y
+    }
+    path.setAttribute('d',d)
+    linkSvg.append(path)
+    links.push({...edge,path,supply})
+  }
+  function inspect(){
+    const id=selectedNode, item=nodes[id]
+    nodeAnswer=item.part?item.part.cell[2]:item.text
+    const active=new Set([id])
+    const upstream=new Set([id])
+    for(const e of [...links].reverse()){
+      if(e.supply&&upstream.has(e.to))upstream.add(e.from)
+    }
+    for(const edge of links){
+      const hit=edge.from===id||edge.to===id||(power&&edge.supply&&upstream.has(edge.to))
+      const on=power?edge.supply:pins?!edge.supply:hit
+      if(on){active.add(edge.from);active.add(edge.to)}
+      edge.path.setAttribute('stroke',edge.supply?'#f4b85f':'#38c7d3')
+      edge.path.setAttribute('opacity',on?(hit?1:.55):power||pins ? .075:.32)
+      edge.path.setAttribute('stroke-width',on&&hit?2.7:1.55)
+    }
+    for(const [n,obj] of Object.entries(nodes)){
+      obj.node.classList.toggle('chosen',n===id)
+      obj.node.style.opacity=active.has(n)||page===1?'1':'.4'
+    }
+    info.replaceChildren(element('small','HDS   /   '+id,'green'),element('h2',/^R485_[12]$/.test(id)?id.replace('R485_', 'RS485-')+' · CA-IS3092W':item.title))
+    function block(title,text,raw){
+      info.append(element('h4',title),element('p',text))
+      if(raw)info.append(button('定位 HDS 源行 ↗',()=>openView(0,'HDS',raw)))
+    }
+    block('架构约束',item.text)
+    function showPins(){
+      for(const {cell,raw} of item.group)block(cell[0]+' · '+cell[3],cell[1]+'\n'+cell[2]+'\n'+cell[4],raw)
+    }
+    if(pins)showPins()
+    const feeds=item.rail?[item.rail]:links.filter(e=>e.to===id&&e.supply).map(e=>nodes[e.from].rail).filter(Boolean)
+    function showPower(){
+      for(const {cell,raw} of feeds)block(cell[0]+' · '+cell[1],cell[2]+'\n'+cell[3]+'\n额定 / 典型 / 峰值\n'+cell[4]+'\n'+cell[5],raw)
+    }
+    if(power)showPower()
+    if(item.part){
+      const {cell,raw}=item.part
+      block('选型依据',cell[1]+'\n'+cell[2],raw)
+      block('备选方案与取舍',cell[3])
+    }
+    if(!power)showPower()
+    if(!pins)showPins()
+    for(const e of links.filter(e=>e.from===id||e.to===id)){
+      const target=e.from===id?e.to:e.from
+      info.append(button((e.signal||'连接')+' · '+target,()=>{selectedNode=target;inspect()},'related'))
+    }
+    info.scrollTop=0
+  }
+  inspect()
+  const controls=element('div','','mapControls')
+  const percent=element('span')
+  function paint(){
+    plane.style.transform='translate('+camera.x+'px,'+camera.y+'px) scale('+camera.z+')'
+    percent.textContent=Math.round(camera.z*100)+'%'
+  }
+  function fit(){
+    const z=Math.max(.36,Math.min((stage.clientWidth-34)/968,(stage.clientHeight-65)/680,1.4))
+    camera={z,x:(stage.clientWidth-968*z)/2,y:(stage.clientHeight-680*z-34)/2}
+    paint()
+  }
+  function zoom(factor,x=stage.clientWidth/2,y=stage.clientHeight/2){
+    const z=Math.max(.3,Math.min(2.5,camera.z*factor))
+    camera={x:x-(x-camera.x)*z/camera.z,y:y-(y-camera.y)*z/camera.z,z}
+    paint()
+  }
+  controls.append(button('−',()=>zoom(.82)),percent,button('+',()=>zoom(1.22)),button('适配',fit))
+  stage.append(controls)
+  stage.onwheel=e=>{
+    e.preventDefault()
+    const box=stage.getBoundingClientRect()
+    zoom(Math.exp(-e.deltaY*.002),e.clientX-box.left,e.clientY-box.top)
+  }
+  stage.onpointerdown=e=>{
+    if(e.target.closest('button'))return
+    stage.setPointerCapture(e.pointerId)
+    const {x,y}=camera
+    stage.onpointermove=move=>{
+      camera.x=x+move.clientX-e.clientX
+      camera.y=y+move.clientY-e.clientY
+      paint()
+    }
+  }
+  stage.onlostpointercapture=()=>stage.onpointermove=null
+  if(!camera)fit()
+  else paint()
+  let width=stage.clientWidth,height=stage.clientHeight
+  observer=new ResizeObserver(()=>{
+    if(width!==stage.clientWidth||height!==stage.clientHeight)fit()
+    width=stage.clientWidth
+    height=stage.clientHeight
+  })
+  observer.observe(stage)
+  tools.append(button('引用节点',()=>{
+    document.body.classList.remove('docFull')
+    $('chatInput').value=nodes[selectedNode].title+' 的选型依据是什么？'
+    $('chatInput').focus()
+  }))
+}
+let book,bookDirty=false,tabIndex=0,revision=0
+function spreadsheet(){
+  if(!window.ExcelJS){pane.append('Excel 模块未加载，请重启本地服务并刷新');return}
+  if(!book){
+    book=new ExcelJS.Workbook()
+    const ws=book.addWorksheet('BOM')
+    const rows=docs.HDS.split('| 物料分组')[1]?.split('\n\n')[0].split('\n')||[]
+    if(rows.length)rows[0]='| 物料分组'+rows[0]
+    for(const line of rows){
+      if(!line.startsWith('|')||line.includes('---')||line.includes('合计'))continue
+      ws.addRow(line.split('|').slice(1,-1).map(v=>/^\d+(\.\d+)?$/.test(v.trim())?Number(v):v.trim()))
+    }
+    ;[19,65,12,24,24].forEach((v,i)=>ws.getColumn(i+1).width=v)
+    ws.views=[{state:'frozen',ySplit:1}]
+    ws.getRow(1).font={bold:true}
+  }
+  const ws=book.worksheets[tabIndex], file=element('input'), area=element('div','','sheetArea'), table=element('table'), foot=element('div','','sheetFoot')
+  file.type='file';file.accept='.xlsx'
+  file.onchange=async()=>{
+    if(!file.files.length||bookDirty&&!confirm('替换当前工作簿？未导出的更改将丢失。'))return
+    try{
+      const next=new ExcelJS.Workbook()
+      await next.xlsx.load(await file.files[0].arrayBuffer())
+      if(!next.worksheets.length||next.worksheets.some(s=>s.rowCount>5000||s.columnCount>100))throw Error()
+      book=next;bookDirty=false;tabIndex=0;openView(4)
+    }catch{notify('请使用有效的 XLSX，每表最多 5000 行、100 列')}
+  }
+  const mark=()=>{bookDirty=true;revision++;summary()}
+  function summary(){
+    let label=ws.name+' · '+Math.max(0,ws.rowCount-1)+' 行'
+    if(ws.getCell('D1').text.includes('工程样品')&&ws.getCell('E1').text.includes('500+')){
+      const total=c=>ws.getColumn(c).values.slice(2).reduce((n,x)=>n+(Number(x)||0),0).toFixed(2)
+      label+=' · 样品 ¥'+total(4)+' / 批量 ¥'+total(5)
+    }
+    $('docSource').textContent=label+(bookDirty?' · 待导出':'')
+  }
+  tools.append(button('导入',()=>file.click()),button('＋ 行',()=>{ws.addRow(['']);mark();openView(4);const a=pane.querySelector('.sheetArea');a.scrollTop=a.scrollHeight}),button('导出 .xlsx',async()=>{
+    const rev=revision,source=book
+    try{
+      const a=element('a')
+      a.href=URL.createObjectURL(new Blob([await source.xlsx.writeBuffer()]))
+      a.download='RoastCtrl-M1-BOM.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+      if(source===book&&revision===rev){bookDirty=false;if(page===4)summary()}
+    }catch{notify('工作簿导出失败')}
+  },'primary'))
+  const cols=Math.max(5,ws.columnCount),count=Math.max(2,ws.rowCount)
+  for(let r=1;r<=count;r++){
+    const row=table.insertRow()
+    row.append(element('th',String(r)))
+    for(let c=1;c<=cols;c++){
+      const cell=ws.getCell(r,c),td=row.insertCell()
+      td.textContent=cell.formula?'='+cell.formula:cell.text
+      td.title=cell.address
+      if(cell.formula||cell.isMerged)continue
+      td.contentEditable='plaintext-only'
+      td.oninput=()=>{
+        const v=td.textContent
+        cell.value=v===''?null:/^-?(0|[1-9]\d*)(\.\d+)?$/.test(v)&&v.length<16?Number(v):v
+        mark()
+      }
+      td.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();table.rows[r]?.cells[c].focus()}}
+    }
+  }
+  book.worksheets.forEach((s,i)=>foot.append(button(s.name,()=>{tabIndex=i;openView(4)},i===tabIndex?'green':'')))
+  area.append(table);pane.append(area,foot);summary()
+}
+function tableView(index){
+  const lines=docs.HDS.split('\n')
+  const start=lines.findIndex(l=>l.startsWith(index===9?'| 子系统':['','','| 电源轨','| 功能分组','| 物料分组'][index]))
+  if(start<0){pane.append('未找到对应表头');return}
+  const cells=l=>l.split('|').slice(1,-1).map(s=>s.replace(/[*`]/g,'').trim())
+  const rows=[]
+  for(let i=start+2;lines[i]?.startsWith('|');i++)rows.push({raw:lines[i],values:cells(lines[i])})
+  const section=element('div','','doc-inner')
+  const filter=element('input','','find')
+  filter.placeholder=index===3?'搜索引脚、网络、功能组':'搜索物料、分组、型号'
+  const table=element('table')
+  const header=table.createTHead().insertRow()
+  cells(lines[start]).forEach(s=>header.append(element('th',s)))
+  const body=table.createTBody()
+  function draw(){
+    body.replaceChildren()
+    for(const row of rows){
+      if(!row.raw.toLowerCase().includes(filter.value.toLowerCase()))continue
+      const tr=body.insertRow()
+      for(const value of row.values)tr.insertCell().textContent=value
+      tr.style.cursor='pointer'
+      tr.title='编辑 HDS 源行'
+      tr.onclick=()=>openView(0,'HDS',row.raw)
+    }
+  }
+  filter.oninput=draw
+  draw()
+  section.append(filter,table)
+  pane.append(section)
+}
+function canvas(id){
+  const area=element('div','','',)
+  area.id='canvasArea'
+  pane.append(area)
+  function show(){
+    const shot=shots[id]
+    if(!shot){area.append(element('p','在嘉立创 EDA 打开'+names[id]+' 视图，调整图层和视野后复制当前画布。也可粘贴截图。','empty-state'));return}
+    const img=element('img')
+    img.src=shot.image
+    img.alt=shot.name
+    area.replaceChildren(element('p',shot.name),img)
+    img.onclick=()=>img.style.width=img.style.width?'':'180%'
+  }
+  show()
+  const copy=button('复制当前画布',async()=>{
+    copy.disabled=true
+    try{
+      const result=await api('snapshot')
+      if(!result)return notify('请先在嘉立创 EDA 中打开图纸')
+      shots[id]=result
+      show()
+    }catch(e){notify(live?e.message:'请使用本地工作台服务，或粘贴图像')}
+    finally{copy.disabled=false}
+  },'primary')
+  tools.append(copy)
+}
+document.addEventListener('paste',event=>{
+  if(![5,8,10].includes(page)||event.target=== $('chatInput'))return
+  const file=event.clipboardData.files[0]
+  if(!file?.type.startsWith('image/'))return
+  const shot=shots[page]
+  if(shot?.image.startsWith('blob:'))URL.revokeObjectURL(shot.image)
+  shots[page]={image:URL.createObjectURL(file),name:'粘贴的图纸'}
+  openView(page)
+})
+function impact(){
+  const graph=element('div','','graph')
+  graph.append(element('h3','F-04 · 测温通道变更复核'))
+  for(const [k,target,label] of [
+    ['PRD','| F-04 |','测点与量程'],['HDS','| **热电偶采集**','器件与隔离通道'],
+    ['HDS','| **热电偶片选','片选与引脚'],['HDS','| '+String.fromCharCode(96)+'VDD_3V3_TC_ISO','隔离电源预算'],
+    ['HDS','路隔离测温','BOM 重新询价'],['LLD','热电偶隔离模拟区','端子与等温区'],['LLD','路热电偶标准源','回板标定']
+  ]){
+    const row=docs[k].split('\n').find(l=>l.includes(target))
+    const item=button(k+'   '+label+' ↗',()=>openView(0,k,target))
+    item.disabled=!row
+    graph.append(item,element('p',row?.slice(0,115)||'未定位到源行','muted'))
+  }
+  pane.append(graph)
+}
+function send(){
+  const input=$('chatInput'), text=input.value.trim()
+  if([1,2,3].includes(page)&&text.includes('选型依据')){
+    message(text,true)
+    input.value=''
+    message(nodeAnswer)
+    return
+  }
+  if(!text)return
+  message(text,true)
+  input.value=''
+  const selection=quote
+  $('clearContext').click()
+  const edit=text.match(/^替换为[：:\s]*(.+)$/)
+  if(selection&&edit){
+    if(page!==0||!docs[key].includes(selection))return message('请在可编辑源文件中重新选择文本。')
+    const editor=pane.querySelector('textarea')
+    if(editor.value.slice(editor.selectionStart,editor.selectionEnd)!==selection)return message('选区已变化，请重新选择。')
+    editor.setRangeText(edit[1])
+    docs[key]=editor.value
+    status()
+    return message('已替换选中内容，可检查后保存源文件。')
+  }
+  const points=text.match(/新增(?:两|2)路(?:测点)?(?:分别)?(?:为|是|用于)[：:\s]*(.+)/)
+  if(points||/改为六路|扩展为六路|改成6路|改为6路/.test(text)){
+    const point=points?.[1].replaceAll('|',' ')||'用途待确认'
+    if(!docs.PRD.includes('| F-04 |'))return message('请先检查 PRD 的 F-04 行。')
+    docs.PRD=docs.PRD.replace(/^\| F-04 .*$/m,row=>row.replace('四路高温','六路高温').replace('4 路独立','6 路独立').replace(/出料温度(?:，新增测点（.*?）)? \|/,()=>'出料温度，新增测点（'+point+'） |'))
+    docs.HDS=docs.HDS.replace('4xCS','6xCS（待分配）').replace('4x MAX31856','6x MAX31856').replace('4× MAX31856MUD+','6× MAX31856MUD+')
+    docs.LLD=docs.LLD.replace('4 颗 MAX31856','6 颗 MAX31856').replace('4 路热电偶标准源','6 路热电偶标准源')
+    for(const k of keys){
+      const note='- F-04 变更复核 · '+point+'。片选、功耗、成本、布局及验收待复核，原签核与预算仅作历史参考。'
+      docs[k]=docs[k].replace('已评审冻结','修订中 · 待复核').replace(/^- \[x\]/gm,'- [ ]')
+      docs[k]=docs[k].includes('- F-04 变更复核')?docs[k].replace(/^- F-04 变更复核.*$/m,()=>note):docs[k]+'\n'+note+'\n'
+    }
+    openView(0,'PRD','| F-04 |')
+    return message('三份 Markdown 已修改，签核清单已重新打开。请逐份核对并保存。旧成本与负载数据需要复算。')
+  }
+  const index=[/影响|关联/,/架构/,/电源|功耗/,/引脚|片选/,/成本|bom/i,/pcb|layout/i].findIndex(re=>re.test(text))
+  if(index>=0)openView(index||6)
+  else if(/prd|hds|lld/i.test(text))openView(0,text.match(/prd|hds|lld/i)[0].toUpperCase())
+  else return message('可输入“将 F-04 改为六路”，或选中源文内容后输入“替换为…” 。')
+  message('已打开'+names[page]+'。')
+}
+$('clearContext').onclick=()=>{quote='';$('contextTag').hidden=true}
+$('sendButton').onclick=send
+$('chatInput').placeholder='描述需求，或选中源文后输入“替换为…”'
+$('chatInput').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}}
+$('model').onchange=()=>notify('模型选择仅作本地演示')
+$('attachButton').onclick=()=>$('attachPicker').click()
+$('attachPicker').onchange=async e=>{if(e.target.files[0])$('chatInput').value+=await e.target.files[0].text()}
+$('reviewBanner').hidden=true
+$('mainThread').onclick=()=>openView(6)
+$('threadDot').hidden=true
+$('edaButton').onclick=()=>openView(5)
+$('newChat').onclick=()=>{$('messages').replaceChildren();$('chatInput').focus()}
+$('openKnowledge').onclick=()=>notify('项目资料 · PRD、HDS、LLD')
+document.querySelectorAll('[data-open-doc]').forEach(b=>b.onclick=()=>openView(0,b.dataset.openDoc))
+window.onbeforeunload=e=>{if(bookDirty||keys.some(dirty)){e.preventDefault();e.returnValue=''}}
+window.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'&&[0,4].includes(page)){e.preventDefault();page===4?tools.lastElementChild.click():save()}}
+async function init(){
+  if(['8776','8777'].includes(location.port)){
+    try{
+      Object.assign(original,await api('sources'))
+      Object.assign(docs,original)
+      live=true
+    }catch{notify('源目录读取失败，已打开内嵌副本')}
+  }
+  message('把 F-04 的四路高温采集扩展为六路，会影响哪些设计？',true)
+  const answer=message('先核对 SPI1 片选、隔离电源和 BOM，再检查等温区与六路标定。原批量估算 ¥252.5，距离 ¥260 目标还剩 ¥7.5。')
+  answer.append(button('查看关联影响 ↗',()=>openView(6),'outline'))
+  message('输入“将 F-04 改为六路”可预览三份源文件的修改。保存时会写入对应的 Markdown 文件。')
+  setupStudio()
+  openView(0,'PRD')
+}
+function expand(mode){
+  const b=button('⤢',()=>document.body.classList.toggle(mode),'expand')
+  b.title=mode==='chatFull'?'展开或恢复对话':'展开或恢复产物'
+  return b
+}
+function setupStudio(){
+  const narrow=matchMedia('(max-width:860px)')
+  document.body.classList.toggle('collapsed',narrow.matches)
+  const side=document.querySelector('.sidebar')
+  const threads=element('div')
+  const toggle=button('☰',()=>document.body.classList.toggle('collapsed'))
+  toggle.title='显示或收起会话'
+  const create=$('newChat')
+  side.replaceChildren(button('项目会话  ‹',toggle.onclick,'nav-heading'),create,threads)
+  document.querySelector('.top').prepend(toggle)
+  let current
+  function select(thread){
+    if(narrow.matches)document.body.classList.add('collapsed')
+    if(current){
+      current.messages=[...$('messages').children]
+      current.draft=$('chatInput').value
+      current.link.classList.remove('active')
+    }
+    current=thread
+
+    thread.link.classList.add('active')
+    $('messages').replaceChildren(...thread.messages)
+    $('chatInput').value=thread.draft
+    $('clearContext').click()
+    $('messages').scrollTop=$('messages').scrollHeight
+  }
+  function add(name,messages=[]){
+    const thread={name,messages,draft:''}
+    thread.link=button('',()=>select(thread),'session')
+    thread.link.append(element('b',name),element('small','等待输入'))
+    threads.prepend(thread.link)
+    select(thread)
+  }
+  const log=element('details','','taskLog')
+  log.append(element('summary','已查阅 3 份设计文档'))
+  for(const [k,target] of [['PRD','| F-04 |'],['HDS','| **热电偶采集**'],['LLD','热电偶隔离模拟区']]){
+    log.append(button(k+'   ·   '+target.replace(/[|*]/g,'')+' ↗',()=>openView(0,k,target)))
+  }
+  $('messages').children[1].append(log)
+  add('六路采集变更评审',[...$('messages').children])
+  create.onclick=()=>{add('新会话 '+(threads.childElementCount+1));$('chatInput').focus()}
+  new MutationObserver(()=>{
+    const first=$('messages').querySelector('.user p')
+    if(first&&current.name.startsWith('新会话 ')){
+      current.name=first.textContent.slice(0,18)
+      current.link.firstChild.textContent=current.name
+    }
+  }).observe($('messages'),{childList:true})
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape')document.body.classList.remove('docFull','chatFull')
+  })
+}
+function preview(){
+  const wrap=element('div','','reader'), body=element('article','','paper'), toc=element('nav','','contents')
+  wrap.append(body,toc)
+  pane.append(wrap)
+  tools.append(button('目录',()=>wrap.classList.toggle('flip')))
+  tools.append(button('编辑',()=>openView(7,key),'outline'),button('导出',download))
+  const clean=s=>s.replace(/\*\*|\x60/g,'')
+  let code=false,table=null
+  for(const line of docs[key].split('\n')){
+    if(line.startsWith('\x60\x60\x60')){
+      if(!code)body.append(button('查看交互式系统架构图 ↗',()=>openView(1),'primary'))
+      code=!code
+      continue
+    }
+    if(code||!line.trim()||line==='---')continue
+    if(line.startsWith('|')){
+      if(/^\|\s*:?-+/.test(line))continue
+      if(!table){
+        const scroll=element('div','','scrollTable')
+        table=element('table')
+        scroll.append(table)
+        body.append(scroll)
+      }
+      const tr=table.insertRow()
+      for(const s of line.split('|').slice(1,-1))tr.insertCell().textContent=clean(s.trim())
+      continue
+    }
+    table=null
+    const heading=line.match(/^(#+) (.*)/)
+    if(heading){
+      const level=heading[1].length
+      const h=element('h'+level,clean(heading[2]))
+      body.append(h)
+      if(level===2)toc.append(button(h.textContent,()=>{body.scrollTop=h.offsetTop-15;wrap.classList.remove('flip')}))
+    }else body.append(element('p',clean(line).replace(/^\s*- /,'• ')))
+  }
+}
+window.addEventListener('DOMContentLoaded',init)
+</script>
+<style>
+body.mapping .workspace{display:flex;flex-direction:row;min-height:0}
+.mapping .sidebar,.mapping .chat{display:none}
+.mapping.withAgent .sidebar,.mapping.withAgent .chat{display:flex}
+.mapping .artifact{flex:1;height:auto}
+.mapping .chat{width:310px;height:auto}
+.mapping .sidebar{width:182px}
+.mapping #tabs{height:39px}
+.mapping #outlineNav{padding:5px 12px}
+.mapping #outlineNav button.active{background:#264139;color:#86ebc4}
+.mapping #docToolbar{background:#131618}
+.mapFrame{display:flex;flex:1;min-height:0}
+.mapStage{position:relative;overflow:hidden;flex:1;background:radial-gradient(#24282d 1px,transparent 1.2px) center/19px 19px,#0d0f12;cursor:grab;touch-action:none;user-select:none}
+.mapStage:active{cursor:grabbing}
+.mapPlane{position:absolute;transform-origin:0 0}
+.mapPlane svg{fill:none;position:absolute;pointer-events:none}
+.mapNode{position:absolute;width:160px;height:54px;padding:6px 9px 6px 12px;background:#17191f;color:#e7ebee;border:1px solid #383e48;text-align:left;box-shadow:inset 3px 0 var(--tone)}
+.mapNode b,.mapNode small{display:block;overflow:hidden;text-overflow:ellipsis}
+.mapNode b{font-size:14px;font-weight:500}
+.mapNode small{font:12px monospace;color:#b4bcc6;margin-bottom:4px}
+.mapNode:hover,.mapNode.chosen{background:#202932;border-color:var(--tone)}
+.mapNode.chosen{outline:3px solid #62e3cf22}
+.mapInfo{width:clamp(242px,22vw,318px);padding:19px;background:#171a1e;border-left:1px solid #30343b;overflow:auto;overflow-wrap:anywhere;user-select:text}
+.mapInfo h2{font-size:17px;margin:8px 0}
+.mapInfo h4{margin:17px 0 5px;color:#97a6b4;font-size:12px}
+.mapInfo p{margin:0;color:#e0e4e6;font-size:13px;line-height:1.7;white-space:pre-line}
+.mapInfo button{color:#63debb;font-size:11px;padding:5px 0}
+.mapInfo .related{display:block;padding:7px;margin-top:6px;background:#242a30}
+.mapControls{position:absolute;bottom:12px;left:14px;background:#1d2127;border:1px solid #3a4047;border-radius:8px;display:flex;align-items:center;font-size:12px}
+.mapControls button{padding:6px 12px}
+@media(max-width:960px){.mapping.withAgent .sidebar{display:none}.mapping.withAgent .chat{position:absolute;z-index:4;right:0;top:186px;bottom:0}.mapInfo{width:210px}}
+@media(max-width:740px){.mapFrame{flex-direction:column}.mapInfo{width:100%;height:31%;padding:10px 16px}.mapInfo h4{margin-top:8px}.mapping .top{height:38px}.mapping #tabs{height:32px}.mapping #outlineNav{flex-wrap:nowrap}.mapping #docToolbar{min-height:34px}}
+</style>
+<style>
+:root{--sidebar-w:clamp(165px,16vw,250px);--chat-w:clamp(315px,32vw,540px)}
+.sidebar{padding:10px;background:#151819}
+.sidebar .nav-heading{margin:8px 10px 18px}
+.session{width:100%;text-align:left;padding:12px;color:#ced6d4;margin:4px 0;overflow:hidden}
+.session b,.session small{display:block;text-overflow:ellipsis;overflow:hidden}
+.session.active{background:#273633;color:#e8fcf6}
+.session small{margin-top:6px;color:#79cdb2}
+.expand{font-size:20px!important;padding:0 10px!important}
+.pane-head b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.message{font-size:14px;line-height:1.85}
+.messages{padding:22px}
+.taskLog{margin-top:15px;border-left:2px solid #426459;padding-left:12px;color:#a1b6b0}
+.taskLog summary{cursor:pointer}
+.taskLog button{display:block;color:#91e0c5}
+.reader{display:flex;min-height:0;height:100%;flex:1;background:#141618}
+.paper{position:relative;min-width:0;flex:1;overflow:auto;padding:18px clamp(20px,3vw,54px) 100px;color:#dae2df;font-size:14px;line-height:1.85;overflow-wrap:anywhere}
+.paper h1{font-size:24px;line-height:1.45;color:white}
+.paper h2{margin:32px 0 14px;font-size:19px;color:white}
+.scrollTable{overflow:auto}
+.paper table{width:100%;border-collapse:collapse;font-size:13px}
+.paper td{border-bottom:1px solid #303736;padding:9px;min-width:80px}
+.paper tr:first-child{background:#232928;color:#96d9c5}
+.contents{width:180px;border-left:1px solid #303536;overflow:auto;padding:14px 6px}
+.contents button{white-space:normal;display:block;text-align:left;font-size:12px;line-height:1.7;margin:6px 0}
+.reader.flip .contents{display:none}
+.artifact{container-type:inline-size}
+@container(max-width:690px){.contents{display:none}.reader.flip .contents{display:block;position:absolute;right:0;top:0;bottom:0;background:#202526;z-index:5}}
+.doc-toolbar select{max-width:48%;font-size:12px}
+.collapsed .workspace{grid-template-columns:var(--chat-w) minmax(0,1fr)}
+.collapsed .sidebar,.docFull .sidebar,.docFull .chat,.chatFull .artifact,.chatFull .sidebar{display:none}
+.docFull .workspace,.chatFull .workspace{display:flex}
+.docFull .artifact,.chatFull .chat{width:100%;height:100%;flex:1}
+.chatFull .messages,.chatFull .compose{width:min(830px,100%);margin:auto}
+@container(max-width:800px){.mapFrame{flex-direction:column}.mapInfo{width:100%;height:31%}}
+@media(max-width:860px){body:not(.collapsed):not(.docFull):not(.chatFull) .sidebar{display:flex;position:absolute;top:51px;bottom:0;width:210px;z-index:9}.pane-head{display:flex;height:34px}.message{font-size:13px}.messages{padding:10px}}
+</style>
+<style>
+#attachButton{margin-right:auto}
+#tabs button{flex:none;white-space:nowrap}
+@container(max-width:610px){#tabs{gap:0;padding:0 3px;flex-wrap:wrap;height:auto}#tabs button{padding:0 4px;font-size:12px;height:38px}}
+@container(max-width:450px){#tabs button{padding:0 3px;font-size:11px}}
+@container(max-width:380px){#tabs button{height:30px}}
+</style>
+<style>
+#docScroll.fileMode{flex-direction:row;overflow:hidden}
+.fileMode .doc-editor,.fileMode .reader{min-width:0;flex:1}
+.fileList{flex:0 0 clamp(98px,18cqw,200px);padding:8px 5px;background:#1b1f21;border-right:1px solid #333b3b;overflow:auto}
+.fileList button{display:block;text-align:left;padding:10px;width:100%;font-size:12px}
+.fileList small{display:block;color:#99aaa6;margin-top:4px}
+.fileList .chosen{background:#25463d;color:#63edc2}
+.fileList .modified:after{content:' •';color:#ffc668}
+.foldFiles .fileList{display:none}
+.sheetArea{flex:1;overflow:auto}
+.sheetArea table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:12px}
+.sheetArea :is(td,th){padding:10px;min-width:94px;max-width:270px;border:solid #34393a;border-width:0 1px 1px 0;background:#1b1f21;white-space:pre-wrap;overflow-wrap:anywhere}
+.sheetArea th{position:sticky;left:0;min-width:33px;color:#92a49e;background:#24292b}
+.sheetArea tr:first-child>*{position:sticky;top:0;background:#303638;z-index:1;font-weight:600}
+.sheetArea td:focus{outline:2px solid #55e6bb;outline-offset:-2px;background:#213a35}
+.sheetFoot{background:#222729;overflow:auto;flex:none}
+@container(max-width:540px){#docToolbar{gap:4px;padding:0 5px;overflow:auto}#docToolbar button{padding:5px;font-size:12px}.paper{padding:10px 14px}.paper h1{font-size:19px}}
+</style></body>
+</html>
