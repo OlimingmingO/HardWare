@@ -18,7 +18,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13l4-4m-5 7H7a4 4 0 0 1 0-8h4m4 0h2a4 4 0 0 1 0 8h-4"/></symbol><symbol id="i-diff" viewBox="0 0 24 24"><path d="M6 3v14m-3-3 3 3 3-3M18 21V7m-3 3 3-3 3 3M9 7h6M9 17h6"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4-1 12-12-4-4L4 15zM13 6l4 4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="6" rx="1"/><rect x="2" y="15" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><path d="M12 9v3H5v3m7-3h7v3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h4v4H8zM12 10h4v6m-6-4v4h4"/></symbol>
 </defs></svg>
-<header class="top"><div class="brand"><span class="brand-logo">✳</span> HWK Studio</div><span class="top-title">RoastCtrl-M1 / 中药饮片智能炒炙控制系统</span><div class="grow"></div><span class="top-status"><i class="status-dot"></i><span id="saveLabel">本地原型 · 已加载规格文档</span></span><button class="outline" id="edaButton"><svg class="icon"><use href="#i-board"/></svg> EDA 工程</button></header>
+<header class="top"><div class="brand"><span class="brand-logo">✳</span> HWK Studio</div><span class="top-title">RoastCtrl-M1</span><div id="activeEngineering" hidden></div><div class="grow"></div><span class="top-status"><i class="status-dot"></i><span id="saveLabel">本地原型 · 已加载规格文档</span></span><button class="outline" id="edaButton"><svg class="icon"><use href="#i-board"/></svg> EDA 工程</button></header>
 <div class="workspace">
 <aside class="sidebar"><button class="nav-button" id="newChat"><svg class="icon"><use href="#i-plus"/></svg> 新建对话</button><button class="nav-button" id="openKnowledge"><svg class="icon"><use href="#i-folder"/></svg> 项目知识空间</button><div class="nav-heading"><span>嘉立创 EDA 项目</span></div><div class="project"><svg class="icon"><use href="#i-chevron"/></svg><svg class="icon"><use href="#i-folder"/></svg> RoastCtrl-M1</div><button class="thread active" id="mainThread"><svg class="icon"><use href="#i-chat"/></svg><span class="label">六路采集变更评审</span><span class="thread-dot" id="threadDot"></span></button><button class="thread" data-open-doc="PRD"><svg class="icon"><use href="#i-file"/></svg><span class="label">需求定义</span></button><button class="thread" data-open-doc="HDS"><svg class="icon"><use href="#i-file"/></svg><span class="label">总体方案</span></button><button class="thread" data-open-doc="LLD"><svg class="icon"><use href="#i-file"/></svg><span class="label">详细设计</span></button><a class="project project-link" href="index.html?view=eda"><svg class="icon"><use href="#i-folder"/></svg> PMSM 电机驱动板</a><div class="sidebar-bottom"><span>本地工作区</span><br>3 份真实规格文档 · 离线演示</div></aside>
 <section class="chat" aria-label="Agent 对话"><div id="messages" class="messages" aria-live="polite"></div><div class="compose"><div id="contextTag" class="context-tag" hidden><svg class="icon"><use href="#i-link"/></svg><span id="contextText"></span><button id="clearContext" aria-label="移除引用">×</button></div><div class="composer"><textarea id="chatInput" aria-label="输入需求或修改意见" placeholder="输入需求或修改意见，@ 引用文档…"></textarea><div class="composer-tools"><button id="attachButton" title="附加需求 Markdown 或文本"><svg class="icon"><use href="#i-plus"/></svg></button><select id="model" aria-label="模型"><option>GPT-5</option><option>Claude</option><option>本地模型</option></select><button id="sendButton" class="primary send" aria-label="发送"><svg class="icon"><use href="#i-arrow"/></svg></button></div></div><div class="compose-footer"><span>在项目内操作</span><span class="grow"></span><span>Enter 发送</span></div><input id="attachPicker" type="file" accept=".txt,.md" hidden></div></section>
@@ -56,9 +56,9 @@
 <script src="exceljs.min.js"></script>
 <script>
 const $ = id=>document.getElementById(id)
-const original=JSON.parse($('source-data').textContent)
-const docs={...original}
-const keys=Object.keys(docs)
+let original=JSON.parse($('source-data').textContent)
+let docs={...original}
+let keys=Object.keys(docs)
 const names=['源文件','系统架构','电源树','引脚分配','BOM','Layoout','关联影响','编辑','原理图','组件','3D']
 let key='HDS', page=1, live=false, shots={}, quote='', saving=false
 const dirty=k=>docs[k]!==original[k]
@@ -74,7 +74,7 @@ function button(text,run,cls=''){
   return node
 }
 async function api(path,data={}){
-  const response=await fetch('/'+path,{method:'POST',headers:{'X-Studio':'1'},body:JSON.stringify(data)})
+  const response=await fetch('/'+path,{method:'POST',headers:{'X-Studio':'1','X-Project':data.uuid||'','X-Board':data.boardId||''},body:JSON.stringify(data)})
   const result=await response.json()
   if(!response.ok) throw Error(result.error||'服务不可用')
   return result
@@ -95,15 +95,15 @@ function message(text,user=false){
 }
 function status(){
   pane.querySelectorAll('[data-file]').forEach(b=>b.classList.toggle('modified',dirty(b.dataset.file)))
-  $('saveLabel').textContent=(live?'已连接源目录':'内嵌副本')+(keys.some(dirty)?' · 有未保存修改':'')
+  $('saveLabel').textContent=(live?'已连接源目录':work.sample?'内嵌副本':'临时工作区')+(keys.some(dirty)?' · 有未保存修改':'')
   $('docFooterStatus').textContent=keys.filter(dirty).join(' / ')+(keys.some(dirty)?' 待保存':'')
   $('tabs').firstChild.textContent='文件'+(keys.some(dirty)?' •':'')
   if($('saveSource'))$('saveSource').disabled=!dirty(key)||saving
 }
 async function save(){
-  if(saving||!dirty(key))return
+  if(saving||!keys.includes(key)||!dirty(key))return
   const k=key,text=docs[k]
-  if(!live)return download()
+  if(!live||work.paths[k])return download()
   saving=true
   status()
   try{
@@ -116,7 +116,7 @@ async function save(){
 function download(){
   const a=element('a')
   a.href=URL.createObjectURL(new Blob([docs[key]],{type:'text/markdown;charset=utf-8'}))
-  a.download='RoastCtrl-M1-'+key+'.md'
+  a.download=filename(key).split('/').pop()
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
@@ -124,10 +124,11 @@ const pane=$('docScroll'), tools=$('docToolbar')
 function openView(index,k=key,search=''){
   observer?.disconnect()
   const graph=[1,2,3].includes(index)
+  if(graph)nodeAnswer=''
   document.body.classList.remove('chatFull')
   $('clearContext').click()
   page=index
-  key=[1,2,3,4,9].includes(index)?'HDS':k
+  key=k
   $('tabs').replaceChildren(...[[0,'文件'],[1,'架构图'],[8,'原理图'],[9,'组件'],[3,'引脚'],[4,'BOM'],[5,'Layoout'],[10,'3D'],[6,'关联影响']].map(([id,name])=>
     button(name,()=>{if(id===0)pane.classList.remove('foldFiles');openView(id)},id===(index===2?1:index===7?0:index)?'active':'')),
     element('span','','grow'),expand('docFull'))
@@ -137,9 +138,50 @@ function openView(index,k=key,search=''){
   pane.replaceChildren()
   pane.scrollTop=0
   $('docSource').textContent=[5,8,10].includes(page)?'嘉立创 EDA · 只读快照':page===6?'PRD → HDS → LLD':key+' · Markdown'
+  pane.classList.remove('fileMode')
+  const selected=board()
+  if(index!==0&&index!==7&&selected)$('docSource').textContent=(selected.demo?'示例工程 · ':'嘉立创 EDA · ')+selected.name
+  if([1,2].includes(index)&&selected?.demo&&!(work.sample&&selected.id==='main')){
+    demoArchitecture(selected);return status()
+  }
+  if([8,9,3,5,10].includes(index)){
+    const b=board()
+    if(!b){emptyWork('还没有关联工程','选择嘉立创 EDA 工程，继续查看设计。','关联 EDA 工程',()=>projectDialog('sync',true));return status()}
+    if(b.demo&&!(work.sample&&b.id==='main'&&[3,9].includes(page))&&!shots[b.id+'-'+page]){
+      $('outlineNav').hidden=true
+      demoBoard(b);return status()
+    }
+    if(!b.demo&&[3,9].includes(page)){
+      $('outlineNav').hidden=true
+      emptyWork('已连接 '+b.name,'工程目录 '+(b.entries?.join(' · ')||'暂无图纸')+'。此预览未读取器件和引脚数据。','查看原理图',()=>openView(8))
+      return status()
+    }
+  }
+  if(index===6&&(!work.sample||selected?.id!=='main')){emptyWork('暂无变更记录',(selected?.name||work.name)+' 暂无已关联的变更。','查看文件',()=>openView(0));return status()}
+  if(graph&&index!==3){
+    const variants=keys.filter(k=>/HDS/i.test(k)||docs[k].includes('flowchart'))
+    if(!work.hds){
+      emptyWork('选择总体方案文档','为当前工程指定架构图来源。','添加文档',addFile)
+      for(const v of variants)pane.firstChild.append(button(filename(v),()=>{work.hds=v;openView(index)},'outline'))
+      return status()
+    }
+    if(variants.length>1){
+      const picker=element('select')
+      for(const v of variants)picker.add(new Option(filename(v),v))
+      picker.value=work.hds
+      picker.onchange=()=>{work.hds=picker.value;openView(index)}
+      tools.prepend(picker)
+    }
+  }
   if(index===0||index===7){
+    if(!keys.length){
+      emptyWork('添加项目资料','可导入 Markdown、TXT 或 Excel 文件。','添加文件',addFile)
+      for(const f of work.sheets)pane.append(button(f.name,()=>loadSheet(f)))
+      tools.firstChild.textContent='文件';$('docSource').textContent=work.name;return status()
+    }
+    if(!keys.includes(key))key=keys[0]
     tools.prepend(button('☷ 文件',()=>pane.classList.toggle('foldFiles')))
-    tools.children[1].textContent=key+'.md'
+    tools.children[1].textContent=filename(key).split('/').pop()
   }
   pane.classList.toggle('fileMode',index===0||index===7)
   if(index===0&&!search){
@@ -157,7 +199,7 @@ function openView(index,k=key,search=''){
       $('contextTag').hidden=!quote
       $('contextText').textContent=key+' · '+quote.slice(0,34)
     }
-    const write=button(live?'保存':'下载副本',save,'primary')
+    const write=button(live&&!work.paths[key]?'保存':'下载副本',save,'primary')
     write.id='saveSource'
     tools.append(button('导出',download),write)
     pane.append(editor)
@@ -180,23 +222,24 @@ function openView(index,k=key,search=''){
   else if([5,8,10].includes(index))canvas(index)
   else if(index===6)impact()
   else{
-    tools.append(button('定位源文件 ↗',()=>openView(0,'HDS',index===9?'| 子系统':['','flowchart','| 电源轨','| 功能分组','| 物料分组'][index])))
+    tools.append(button('定位源文件 ↗',()=>openView(0,index===9||index===3?'HDS':work.hds,index===9?'| 子系统':['','flowchart','| 电源轨','| 功能分组','| 物料分组'][index])))
     if(index<=3)architecture()
     else tableView(index)
   }
   if(page===0){
     const list=element('aside','','fileList')
-    list.append(button('项目文件    ×',()=>pane.classList.add('foldFiles')))
+    list.append(button('项目文件    ×',()=>pane.classList.add('foldFiles')),button('＋ 添加文件',addFile))
     for(const id of keys){
-      const link=button(id+'.md',()=>openView(index===7||search?7:0,id),id===key?'chosen':'')
-      link.dataset.file=id
+      const link=button(filename(id),()=>openView(index===7||search?7:0,id),id===key?'chosen':'')
+      link.title=filename(id);link.dataset.file=id
       link.append(element('small',({PRD:'产品需求',HDS:'总体方案',LLD:'详细设计'})[id]))
       list.append(link)
     }
-    list.append(button('BOM.xlsx',()=>openView(4)))
+    if(work.sample)list.append(button('BOM.xlsx',()=>openView(4)))
+    for(const f of work.sheets)list.append(button(f.name,()=>loadSheet(f)))
     pane.prepend(list)
     if(!$('saveSource')){
-      const saveBtn=button(live?'保存':'下载',save,'primary')
+      const saveBtn=button(live&&!work.paths[key]?'保存':'下载',save,'primary')
       saveBtn.id='saveSource'
       tools.append(saveBtn)
     }
@@ -207,6 +250,7 @@ let selectedNode='TC', nodeAnswer=''
 let camera=null
 let observer
 function architecture(){
+  const docs={...work.docs,HDS:work.docs[page===3?'HDS':work.hds]||''}
   const power=page===2, pins=page===3
   const lines=docs.HDS.split('\n')
   function rows(header){
@@ -322,7 +366,7 @@ function architecture(){
     info.replaceChildren(element('small','HDS   /   '+id,'green'),element('h2',/^R485_[12]$/.test(id)?id.replace('R485_', 'RS485-')+' · CA-IS3092W':item.title))
     function block(title,text,raw){
       info.append(element('h4',title),element('p',text))
-      if(raw)info.append(button('定位 HDS 源行 ↗',()=>openView(0,'HDS',raw)))
+      if(raw)info.append(button('定位 HDS 源行 ↗',()=>openView(0,page===3?'HDS':work.hds,raw)))
     }
     block('架构约束',item.text)
     function showPins(){
@@ -400,15 +444,22 @@ function architecture(){
 let book,bookDirty=false,tabIndex=0,revision=0
 function spreadsheet(){
   if(!window.ExcelJS){pane.append('Excel 模块未加载，请重启本地服务并刷新');return}
+  if(!book&&work.sheets.length){for(const f of work.sheets)pane.append(button('打开 '+f.name,()=>loadSheet(f)));return}
+  if(!book&&board()&&!board().demo&&!work.hds){
+    emptyWork('尚未关联 BOM',board().name+' · 可从工作目录添加 Excel 文件。','导入 Excel',addFile);return
+  }
   if(!book){
     book=new ExcelJS.Workbook()
     const ws=book.addWorksheet('BOM')
-    const rows=docs.HDS.split('| 物料分组')[1]?.split('\n\n')[0].split('\n')||[]
+    const demo=board()?.demo&&!(work.sample&&board().id==='main')
+    if(demo)ws.addRows([['位号','器件','功能'],...board().parts])
+    const rows=(demo?'':docs[work.hds]||'').split('| 物料分组')[1]?.split('\n\n')[0].split('\n')||[]
     if(rows.length)rows[0]='| 物料分组'+rows[0]
     for(const line of rows){
       if(!line.startsWith('|')||line.includes('---')||line.includes('合计'))continue
       ws.addRow(line.split('|').slice(1,-1).map(v=>/^\d+(\.\d+)?$/.test(v.trim())?Number(v):v.trim()))
     }
+    if(!ws.rowCount)ws.addRow(['位号','器件','数量','封装','备注'])
     ;[19,65,12,24,24].forEach((v,i)=>ws.getColumn(i+1).width=v)
     ws.views=[{state:'frozen',ySplit:1}]
     ws.getRow(1).font={bold:true}
@@ -417,11 +468,13 @@ function spreadsheet(){
   file.type='file';file.accept='.xlsx'
   file.onchange=async()=>{
     if(!file.files.length||bookDirty&&!confirm('替换当前工作簿？未导出的更改将丢失。'))return
+    const owner=work,id=work.active
     try{
       const next=new ExcelJS.Workbook()
       await next.xlsx.load(await file.files[0].arrayBuffer())
       if(!next.worksheets.length||next.worksheets.some(s=>s.rowCount>5000||s.columnCount>100))throw Error()
-      book=next;bookDirty=false;tabIndex=0;openView(4)
+      if(owner!==work||work.active!==id)return
+      book=next;bookDirty=false;tabIndex=0;work.sheet='';openView(4)
     }catch{notify('请使用有效的 XLSX，每表最多 5000 行、100 列')}
   }
   const mark=()=>{bookDirty=true;revision++;summary()}
@@ -431,14 +484,14 @@ function spreadsheet(){
       const total=c=>ws.getColumn(c).values.slice(2).reduce((n,x)=>n+(Number(x)||0),0).toFixed(2)
       label+=' · 样品 ¥'+total(4)+' / 批量 ¥'+total(5)
     }
-    $('docSource').textContent=label+(bookDirty?' · 待导出':'')
+    $('docSource').textContent=(board()?board().name+' · ':'')+label+(bookDirty?' · 待导出':'')
   }
   tools.append(button('导入',()=>file.click()),button('＋ 行',()=>{ws.addRow(['']);mark();openView(4);const a=pane.querySelector('.sheetArea');a.scrollTop=a.scrollHeight}),button('导出 .xlsx',async()=>{
     const rev=revision,source=book
     try{
       const a=element('a')
       a.href=URL.createObjectURL(new Blob([await source.xlsx.writeBuffer()]))
-      a.download='RoastCtrl-M1-BOM.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+      a.download=(board()?.name||work.name)+'-BOM.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
       if(source===book&&revision===rev){bookDirty=false;if(page===4)summary()}
     }catch{notify('工作簿导出失败')}
   },'primary'))
@@ -494,11 +547,12 @@ function tableView(index){
   pane.append(section)
 }
 function canvas(id){
+  const b=board(),slot=b.id+'-'+id,store=shots
   const area=element('div','','',)
   area.id='canvasArea'
   pane.append(area)
   function show(){
-    const shot=shots[id]
+    const shot=shots[slot]
     if(!shot){area.append(element('p','在嘉立创 EDA 打开'+names[id]+' 视图，调整图层和视野后复制当前画布。也可粘贴截图。','empty-state'));return}
     const img=element('img')
     img.src=shot.image
@@ -510,22 +564,22 @@ function canvas(id){
   const copy=button('复制当前画布',async()=>{
     copy.disabled=true
     try{
-      const result=await api('snapshot')
+      const result=await api('snapshot',{uuid:b.uuid,boardId:b.boardId})
       if(!result)return notify('请先在嘉立创 EDA 中打开图纸')
-      shots[id]=result
+      store[slot]=result
       show()
     }catch(e){notify(live?e.message:'请使用本地工作台服务，或粘贴图像')}
     finally{copy.disabled=false}
   },'primary')
-  tools.append(copy)
+  if(!b.demo)tools.append(copy)
 }
 document.addEventListener('paste',event=>{
-  if(![5,8,10].includes(page)||event.target=== $('chatInput'))return
+  if(!board()||document.querySelector('dialog')||![5,8,10].includes(page)||event.target=== $('chatInput'))return
   const file=event.clipboardData.files[0]
   if(!file?.type.startsWith('image/'))return
-  const shot=shots[page]
+  const shot=shots[board().id+'-'+page]
   if(shot?.image.startsWith('blob:'))URL.revokeObjectURL(shot.image)
-  shots[page]={image:URL.createObjectURL(file),name:'粘贴的图纸'}
+  shots[board().id+'-'+page]={image:URL.createObjectURL(file),name:'粘贴的图纸'}
   openView(page)
 })
 function impact(){
@@ -567,7 +621,7 @@ function send(){
     return message('已替换选中内容，可检查后保存源文件。')
   }
   const points=text.match(/新增(?:两|2)路(?:测点)?(?:分别)?(?:为|是|用于)[：:\s]*(.+)/)
-  if(points||/改为六路|扩展为六路|改成6路|改为6路/.test(text)){
+  if(work.sample&&board()?.id==='main'&&(points||/改为六路|扩展为六路|改成6路|改为6路/.test(text))){
     const point=points?.[1].replaceAll('|',' ')||'用途待确认'
     if(!docs.PRD.includes('| F-04 |'))return message('请先检查 PRD 的 F-04 行。')
     docs.PRD=docs.PRD.replace(/^\| F-04 .*$/m,row=>row.replace('四路高温','六路高温').replace('4 路独立','6 路独立').replace(/出料温度(?:，新增测点（.*?）)? \|/,()=>'出料温度，新增测点（'+point+'） |'))
@@ -584,6 +638,7 @@ function send(){
   const index=[/影响|关联/,/架构/,/电源|功耗/,/引脚|片选/,/成本|bom/i,/pcb|layout/i].findIndex(re=>re.test(text))
   if(index>=0)openView(index||6)
   else if(/prd|hds|lld/i.test(text))openView(0,text.match(/prd|hds|lld/i)[0].toUpperCase())
+  else if(!work.sample)return message('当前为本地交互演示，已保留你的输入。可以切换文件、查看 BOM 或关联 EDA 工程。')
   else return message('可输入“将 F-04 改为六路”，或选中源文内容后输入“替换为…” 。')
   message('已打开'+names[page]+'。')
 }
@@ -601,7 +656,7 @@ $('edaButton').onclick=()=>openView(5)
 $('newChat').onclick=()=>{$('messages').replaceChildren();$('chatInput').focus()}
 $('openKnowledge').onclick=()=>notify('项目资料 · PRD、HDS、LLD')
 document.querySelectorAll('[data-open-doc]').forEach(b=>b.onclick=()=>openView(0,b.dataset.openDoc))
-window.onbeforeunload=e=>{if(bookDirty||keys.some(dirty)){e.preventDefault();e.returnValue=''}}
+window.onbeforeunload=e=>{if(bookDirty||keys.some(dirty)||projects.some(w=>[...w.states.values()].some(v=>v.bookDirty||[...v.books.values()].some(y=>y.dirty))||[...w.books.values()].some(x=>x.dirty)||w!==work&&(w.bookDirty||w.keys.some(k=>w.docs[k]!==w.original[k])))){e.preventDefault();e.returnValue=''}}
 window.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'&&[0,4].includes(page)){e.preventDefault();page===4?tools.lastElementChild.click():save()}}
 async function init(){
   if(['8776','8777'].includes(location.port)){
@@ -623,57 +678,358 @@ function expand(mode){
   b.title=mode==='chatFull'?'展开或恢复对话':'展开或恢复产物'
   return b
 }
-function setupStudio(){
-  const narrow=matchMedia('(max-width:860px)')
-  document.body.classList.toggle('collapsed',narrow.matches)
-  const side=document.querySelector('.sidebar')
-  const threads=element('div')
-  const toggle=button('☰',()=>document.body.classList.toggle('collapsed'))
-  toggle.title='显示或收起会话'
-  const create=$('newChat')
-  side.replaceChildren(button('项目会话  ‹',toggle.onclick,'nav-heading'),create,threads)
-  document.querySelector('.top').prepend(toggle)
-  let current
-  function select(thread){
-    if(narrow.matches)document.body.classList.add('collapsed')
-    if(current){
-      current.messages=[...$('messages').children]
-      current.draft=$('chatInput').value
-      current.link.classList.remove('active')
+let work, projects=[], current, narrow, sideTree
+const sampleBoards=[
+  {id:'main',engineering:'Control-M1',label:'主控板',name:'Control-M1 主控板',demo:true,parts:[['U1','STM32F407VGT6','主控'],['U2–U5','MAX31856','温度采集'],['U6','YT8512C','以太网']],pins:[['PA5','SPI1_SCK'],['PA6','SPI1_MISO'],['PB5','SPI1_MOSI']]},
+  {id:'power',engineering:'Power-24V',label:'电源板',name:'Power-24V 电源板',demo:true,parts:[['U1','LMR14030','5 V 降压'],['U2','SY8089','3.3 V 降压'],['J1','VIN','电源输入']],pins:[['J1.1','VIN_24V'],['J1.2','GND'],['J2.1','VCC_5V']]},
+  {id:'display',engineering:'Control-M1',label:'显示板',name:'Control-M1 显示板',demo:true,parts:[['U1','STM32F103','控制器'],['J1','LCD','屏幕接口']],pins:[['PA9','TX'],['PA10','RX']]}
+]
+const board=()=>work.links.find(b=>b.id===work.active)
+const filename=id=>work?.paths[id]||id+'.md'
+function newWork(name,data={},links=[],paths={},sheets=[]){
+  const w={name,docs:data,original:{...data},keys:Object.keys(data),paths,links,active:links[0]?.id,
+    states:new Map(),shots:{},threads:[],sheets,books:new Map(),sheet:'',live:false,view:0,key:Object.keys(data)[0]||'',hds:Object.keys(data).find(k=>k==='HDS'||data[k].includes('flowchart'))}
+  projects.unshift(w)
+  return w
+}
+function saveThread(){
+  if(!current)return
+  current.messages=[...$('messages').children]
+  current.draft=$('chatInput').value
+}
+function switchWork(w){
+  if(saving)return notify('请等待保存完成')
+  saveThread()
+  if(work)Object.assign(work,{view:page,key,book,bookDirty,tabIndex,shots,node:selectedNode})
+  work=w;docs=w.docs;original=w.original;keys=w.keys;live=w.live;book=w.book;bookDirty=!!w.bookDirty
+  tabIndex=w.tabIndex||0;shots=w.shots;selectedNode=w.node||'TC';nodeAnswer=''
+  document.querySelector('.top-title').textContent=w.name
+  pane.classList.remove('foldFiles')
+  if(w.thread)selectThread(w.thread)
+  else addThread()
+  openView(w.view,w.key)
+}
+function selectThread(thread){
+  saveThread()
+  current=work.thread=thread
+  $('messages').replaceChildren(...thread.messages)
+  $('chatInput').value=thread.draft
+  $('clearContext').click()
+  $('messages').scrollTop=$('messages').scrollHeight
+  if(narrow.matches)document.body.classList.add('collapsed')
+  renderProjects()
+}
+function addThread(name='新对话',messages=[]){
+  const t={name,messages,draft:''}
+  work.threads.unshift(t);selectThread(t)
+  if(!messages.length)$('chatInput').focus()
+}
+function renderProjects(){
+  sideTree.replaceChildren()
+  for(const w of projects){
+    const item=button('',()=>{if(w===work){w.fold=!w.fold;renderProjects()}else{w.fold=false;switchWork(w)}},'workRow')
+    item.title=w.name
+    item.append(element('span',w===work&&!w.fold?'⌄':'›'),icon('folder'),element('b',w.name))
+    sideTree.append(item)
+    if(w!==work||w.fold)continue
+    for(const t of w.threads){
+      const b=button(t.name,()=>selectThread(t),'workThread'+(t===current?' chosen':''))
+      b.title=t.name;sideTree.append(b)
     }
-    current=thread
-
-    thread.link.classList.add('active')
-    $('messages').replaceChildren(...thread.messages)
-    $('chatInput').value=thread.draft
-    $('clearContext').click()
-    $('messages').scrollTop=$('messages').scrollHeight
   }
-  function add(name,messages=[]){
-    const thread={name,messages,draft:''}
-    thread.link=button('',()=>select(thread),'session')
-    thread.link.append(element('b',name),element('small','等待输入'))
-    threads.prepend(thread.link)
-    select(thread)
-  }
+  renderBoardPicker()
+  $('edaButton').lastChild.textContent=work.links.length?' 关联工程':' 关联 EDA'
+}
+function icon(id){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('class','icon')
+  const use=document.createElementNS(svg.namespaceURI,'use')
+  use.setAttribute('href','#i-'+id);svg.append(use);return svg
+}
+function setupStudio(){
+  narrow=matchMedia('(max-width:860px)')
+  document.body.classList.toggle('collapsed',narrow.matches)
+  const toggle=button('☰',()=>document.body.classList.toggle('collapsed'))
+  toggle.title='显示或收起项目'
+  document.querySelector('.top').prepend(toggle)
+  const create=$('newChat')
+  sideTree=element('div','','workTree')
+  const heading=element('div','','workHead')
+  heading.append(element('span','项目'),element('span','','grow'),button('＋',()=>projectDialog('new'),'plusProject'))
+  heading.lastChild.title='添加项目'
+  const start=button('新建项目',()=>projectDialog('new'),'workAction')
+  start.prepend(icon('folder'))
+  const sync=button('从嘉立创 EDA 同步',()=>projectDialog('sync'),'workAction')
+  sync.prepend(icon('board'))
+  const footer=element('div','','workFooter')
+  footer.append(start,sync)
+  document.querySelector('.sidebar').replaceChildren(create,heading,sideTree,footer)
+  $('edaButton').onclick=()=>projectDialog('sync',true)
+  create.onclick=()=>{work.fold=false;addThread()}
   const log=element('details','','taskLog')
   log.append(element('summary','已查阅 3 份设计文档'))
-  for(const [k,target] of [['PRD','| F-04 |'],['HDS','| **热电偶采集**'],['LLD','热电偶隔离模拟区']]){
+  for(const [k,target] of [['PRD','| F-04 |'],['HDS','| **热电偶采集**'],['LLD','热电偶隔离模拟区']])
     log.append(button(k+'   ·   '+target.replace(/[|*]/g,'')+' ↗',()=>openView(0,k,target)))
-  }
   $('messages').children[1].append(log)
-  add('六路采集变更评审',[...$('messages').children])
-  create.onclick=()=>{add('新会话 '+(threads.childElementCount+1));$('chatInput').focus()}
+  document.querySelector('.workHead span').textContent='研发项目'
+  work=newWork('RoastCtrl-M1',docs,sampleBoards.slice())
+  Object.assign(work,{original,live,sample:true})
+  addThread('六路采集变更评审',[...$('messages').children])
   new MutationObserver(()=>{
     const first=$('messages').querySelector('.user p')
-    if(first&&current.name.startsWith('新会话 ')){
-      current.name=first.textContent.slice(0,18)
-      current.link.firstChild.textContent=current.name
-    }
+    if(first&&current.name==='新对话'){current.name=first.textContent.slice(0,24);renderProjects()}
   }).observe($('messages'),{childList:true})
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape')document.body.classList.remove('docFull','chatFull')
-  })
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog'))document.body.classList.remove('docFull','chatFull')})
+}
+function projectDialog(mode,attach=false){
+  const dialog=element('dialog','','projectDialog')
+  const tabs=element('div','','dialogTabs'),content=element('div','','dialogBody')
+  const close=button('×',()=>dialog.close(),'closeDialog')
+  close.title='关闭'
+  tabs.append(button('新建项目',()=>show('new')),button('从嘉立创 EDA 同步',()=>show('sync')),element('span','','grow'),close)
+  dialog.append(tabs,content);document.body.append(dialog)
+  dialog.onclose=()=>dialog.remove()
+  dialog.showModal()
+  async function show(which){
+    tabs.children[0].classList.toggle('chosen',which==='new')
+    tabs.children[1].classList.toggle('chosen',which==='sync')
+    const box=element('div')
+    content.replaceChildren(box)
+    const note=element('p','','projectNote')
+    const action=button(which==='new'?'创建项目':'同步工程',null,'primary')
+    const bottom=element('div','','dialogButtons')
+    bottom.append(button('取消',()=>dialog.close()),action)
+    if(which==='new'){
+      const name=element('input'),files=element('input'),pick=button('选择工作目录',()=>files.click(),'pickFolder')
+      name.placeholder='项目名称';name.maxLength=70
+      files.type='file';files.webkitdirectory=true;files.multiple=true;files.hidden=true
+      let selected=[]
+      files.onchange=()=>{
+        const list=[...files.files],dir=list[0]?.webkitRelativePath.split('/')[0]
+        if(!dir)return
+        selected=list.filter(f=>/\.(md|txt|xlsx)$/i.test(f.name)&&!/(^|\/)(\.|node_modules\/)/.test(f.webkitRelativePath))
+        pick.textContent=dir+'   ·   '+selected.length+' 份资料'
+        if(!name.value)name.value=dir
+      }
+      box.append(element('label','工作目录'),pick,files,element('label','项目名称'),name,note,bottom)
+      note.textContent='读取目录中的 Markdown、TXT 和 Excel。也可以只填写名称，先建一个临时项目。'
+      name.onkeydown=e=>{if(e.key==='Enter')action.click()}
+      action.onclick=async()=>{
+        if(!name.value.trim())return name.focus()
+        action.disabled=true
+        const data=Object.create(null),paths=Object.create(null),sheets=[]
+        try{
+          for(const f of selected){
+            if(/\.xlsx$/i.test(f.name)){sheets.push(f);continue}
+            const base=f.name.replace(/\.[^.]+$/,'')
+            const id=base.match(/(?:^|[_ -])(PRD|HDS|LLD)(?:$|[_ -])/i)?.[1].toUpperCase()||base
+            let k=id,n=1;while(Object.hasOwn(data,k)||k in Object.prototype)k=id+'-'+(++n)
+            paths[k]=f.webkitRelativePath.split('/').slice(1).join('/')
+            data[k]=await f.text()
+          }
+          if(!dialog.open||!box.isConnected)return
+          const w=newWork(name.value.trim(),data,[],paths,sheets)
+          w.key=Object.hasOwn(data,'PRD')?'PRD':w.key
+          dialog.close();switchWork(w)
+          message(selected.length?'已读取 '+selected.length+' 份资料，选择文件即可开始审阅。':'项目已创建。可以添加文档，或关联已有的嘉立创 EDA 工程。')
+        }catch{action.disabled=false;note.textContent='读取失败，请重新选择目录。'}
+      }
+      return
+    }
+    const choices=element('div','','boardChoices'),target=element('select')
+    target.add(new Option('作为新项目打开','new'))
+    for(const [i,w] of projects.entries())target.add(new Option('关联到 '+w.name,String(i)))
+    if(attach)target.value=String(projects.indexOf(work))
+    const source=element('label','正在查找已打开的工程…')
+    box.append(source,choices,element('label','同步到'),target,note,bottom)
+    action.disabled=true
+    let real=[]
+    if(['8776','8777'].includes(location.port)){
+      try{real=await api('projects')}catch{}
+    }
+    if(!dialog.open||!box.isConnected)return
+    source.textContent=real.length?'已打开的嘉立创 EDA 工程':'嘉立创 EDA · 示例工程'
+    const options=real.length?real:sampleBoards.filter(b=>b.id!=='display').map(b=>({...b,name:b.engineering,boards:sampleBoards.filter(x=>x.engineering===b.engineering)}))
+    let chosen
+    function update(){
+      const dest=projects[target.value]
+      const existing=projects.find(w=>w.links.some(x=>(x.id===chosen.id||chosen.uuid&&x.uuid===chosen.uuid)))
+      action.textContent=target.value==='new'&&existing?'打开已有项目':dest?.links.some(b=>(b.id===chosen.id||chosen.uuid&&b.uuid===chosen.uuid))?'更新关联':'同步工程'
+      note.textContent=chosen.demo?'当前未连接 EDA，使用示例数据预览。不会修改实际工程。':'只读同步工程目录。图纸请在对应视图复制当前画布。'
+    }
+    for(const b of options){
+      const row=button('',()=>{
+        chosen=b
+        for(const c of choices.children)c.classList.toggle('chosen',c===row)
+        update()
+      })
+      row.append(icon('board'),element('span',b.name),element('small',b.demo?'示例':b.uuid.slice(0,8)))
+      choices.append(row)
+      if(b.id===work.active)row.click()
+    }
+    if(!chosen)choices.firstChild.click()
+    target.onchange=update
+    action.disabled=false
+    action.onclick=()=>{
+      let dest=projects[target.value]||projects.find(w=>w.links.some(b=>(b.id===chosen.id||chosen.uuid&&b.uuid===chosen.uuid)))
+      if(!dest)dest=newWork(chosen.name)
+      const linked=chosen.demo?chosen.boards:chosen.boards?.length?chosen.boards.map((b,i)=>({...chosen,id:chosen.id+'/'+b.uuid,boardId:b.uuid,engineering:chosen.name,label:b.name||'板 '+(i+1),name:chosen.name+' / '+(b.name||'板 '+(i+1))})):[chosen]
+      if(chosen.uuid)dest.links=dest.links.filter(b=>b.uuid!==chosen.uuid)
+      for(const item of linked){
+        const i=dest.links.findIndex(b=>b.id===item.id)
+        if(i<0)dest.links.push(item)
+        else dest.links[i]=item
+      }
+      dialog.close()
+      if(dest!==work)switchWork(dest)
+      else {renderProjects();if(narrow.matches)document.body.classList.add('collapsed')}
+      activateBoard(linked[0].id)
+      if(page===0&&!keys.length)openView(8)
+      notify((chosen.demo?'已关联示例 · ':'已同步工程目录 · ')+chosen.name)
+    }
+  }
+  show(mode)
+}
+function addFile(){
+  const input=element('input');input.type='file';input.accept='.md,.txt,.xlsx'
+  const recipient=work
+  input.onchange=async()=>{
+    const f=input.files[0];if(!f)return
+    if(/\.xlsx$/i.test(f.name)){recipient.sheets.push(f);if(work===recipient)loadSheet(f);return}
+    const body=await f.text()
+    if(work!==recipient)return
+    const base=f.name.replace(/\.[^.]+$/,'')
+    let id=base,n=1;while(id in docs)id=base+'-'+(++n)
+    docs[id]=original[id]=body;keys.push(id);work.paths[id]=f.name
+    if(!work.hds&&(body.includes('flowchart')||/HDS/i.test(id)))work.hds=id
+    openView(0,id)
+  }
+  input.click()
+}
+async function loadSheet(f){
+  const w=work,id=work.active
+  try{
+    if(f===w.sheet&&book)return openView(4)
+    let cached=w.books.get(f)
+    if(!cached){
+      const x=new ExcelJS.Workbook();await x.xlsx.load(await f.arrayBuffer())
+      if(!x.worksheets.length||x.worksheets.some(s=>s.rowCount>5000||s.columnCount>100))throw Error()
+      cached={book:x,dirty:false}
+    }
+    if(work!==w||w.active!==id)return
+    if(book)w.books.set(w.sheet,{book,dirty:bookDirty})
+    w.sheet=f;book=cached.book;bookDirty=cached.dirty;tabIndex=0;openView(4)
+  }catch{notify('无法打开该工作簿')}
+}
+function renderBoardPicker(){
+  const host=$('activeEngineering')
+  host.replaceChildren()
+  host.hidden=!board()
+  if(!board())return
+  host.setAttribute('aria-label','嘉立创工程与板')
+  const key=b=>b.uuid||b.engineering||b.id
+  const current=key(board())
+  const groups=new Map()
+  for(const item of work.links){
+    const id=key(item)
+    if(!groups.has(id))groups.set(id,[])
+    groups.get(id).push(item)
+  }
+  const picker=element('select','','engineeringPicker')
+  picker.setAttribute('aria-label','嘉立创工程')
+  const names=[...groups.values()].map(([b])=>b.engineering||b.name)
+  for(const [id,[first]] of groups){
+    const name=first.engineering||first.name
+    const label=names.indexOf(name)===names.lastIndexOf(name)?name:name+' · '+id.slice(-6)
+    picker.add(new Option(label,id,false,id===current))
+  }
+  picker.title=picker.options[picker.selectedIndex].text
+  picker.onchange=()=>{
+    const items=groups.get(picker.value)
+    const target=items.find(b=>b.id===work.lastBoard?.get(picker.value))||items[0]
+    activateBoard(target.id)
+    host.querySelector('select')?.focus({preventScroll:true})
+  }
+  work.lastBoard??=new Map()
+  work.lastBoard.set(current,work.active)
+  const group=element('div','','edaGroup')
+  group.setAttribute('role','group')
+  group.setAttribute('aria-label','当前工程的板')
+  host.append(picker,group)
+  for(const item of groups.get(current)){
+    const tab=button(item.label||'当前板',()=>{
+      if(item.id!==work.active)activateBoard(item.id)
+    },'boardTab')
+    tab.title=item.name
+    tab.setAttribute('aria-pressed',String(item.id===work.active))
+    group.append(tab)
+  }
+  host.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function activateBoard(id){
+  if(!work.links.some(b=>b.id===id))return
+  if(work.active!==id){
+    work.states.set(work.active,{book,bookDirty,tabIndex,sheet:work.sheet,books:work.books,hds:work.hds,selectedNode})
+    const state=work.states.get(id)||{}
+    const initial=!work.active
+    work.active=id
+    work.hds=state.hds||(initial?work.hds:undefined)
+    work.sheet=state.sheet||''
+    work.books=state.books||new Map()
+    book=state.book;bookDirty=!!state.bookDirty;tabIndex=state.tabIndex||0
+    selectedNode=state.selectedNode||'TC';nodeAnswer=''
+    work.states.delete(id)
+  }
+  renderBoardPicker()
+  if(page!==0)openView(page)
+  else status()
+}
+function demoArchitecture(b){
+  const view=element('div','','demoBoard')
+  const path=b.id==='power'
+    ? [['24 V 输入','J1 · VIN_24V'],['5 V 降压','U1 · LMR14030'],['3.3 V 降压','U2 · SY8089']]
+    :b.id==='display'?[['串口','J1 · RX / TX'],['显示控制','U1 · STM32F103'],['显示屏','LCD']]
+    :[['24 V 输入','VIN_24V'],['5 V 降压','LMR14030'],['主控','STM32F407VGT6']]
+  const map=element('div','','flowDemo')
+  const detail=element('p','','muted')
+  view.append(element('small','示例 · '+b.name),element('h3',names[page]),map,detail)
+  if(page===2&&b.id==='display'){view.append(element('p','此示例尚未提供电源路径。'));pane.append(view);return}
+  for(const [name,part] of path){
+    const item=button('',()=>{
+      for(const c of map.children)c.classList.toggle('chosen',c===item)
+      detail.textContent=name+' · '+part
+      nodeAnswer=b.name+' · '+name+' 使用 '+part+'。示例未提供选型依据。'
+    })
+    item.append(element('b',name),element('small',part))
+    if(map.children.length)map.append(element('span','↓'))
+    map.append(item)
+  }
+  map.firstChild.click()
+  pane.append(view)
+}
+function emptyWork(title,caption,label,fn){
+  const empty=element('div','','emptyWork')
+  empty.append(icon('folder'),element('b',title),element('p',caption),button(label,fn,'outline'))
+  pane.append(empty)
+}
+function demoBoard(b){
+  const view=element('div','','demoBoard')
+  view.append(element('small','示例 · '+names[page]),element('h3',b.name))
+  const table=element('table')
+  for(const row of (page===3?[['引脚','网络'],...b.pins]:[['位号','器件','功能'],...b.parts])){
+    const tr=table.insertRow()
+    for(const cell of row)tr.insertCell().textContent=cell
+  }
+  if([5,8,10].includes(page)){
+    const map=element('div','','boardPlan plan'+page)
+    for(const [ref,part] of b.parts){
+      const item=button('',()=>{$('chatInput').value=b.name+' / '+ref+' '+part+' ';$('chatInput').focus()})
+      item.append(element('small',ref),element('b',part))
+      map.append(item)
+    }
+    view.append(map,element('p','示意预览 · 点击器件引用到对话，或粘贴实际画布截图。','muted'))
+  }
+  view.append(table);pane.append(view)
 }
 function preview(){
   const wrap=element('div','','reader'), body=element('article','','paper'), toc=element('nav','','contents')
@@ -808,5 +1164,66 @@ body.mapping .workspace{display:flex;flex-direction:row;min-height:0}
 .sheetArea td:focus{outline:2px solid #55e6bb;outline-offset:-2px;background:#213a35}
 .sheetFoot{background:#222729;overflow:auto;flex:none}
 @container(max-width:540px){#docToolbar{gap:4px;padding:0 5px;overflow:auto}#docToolbar button{padding:5px;font-size:12px}.paper{padding:10px 14px}.paper h1{font-size:19px}}
+</style><style>
+:root{--sidebar-w:clamp(195px,18vw,242px);--chat-w:clamp(304px,31vw,490px)}
+.workHead,.workAction,.workRow,.dialogTabs,.dialogButtons,.boardChoices button{display:flex;align-items:center;gap:9px}
+.workHead{margin:18px 5px 7px 9px;color:#9aa7a5;font-size:12px;font-weight:600}
+.workHead button{font-size:18px;padding:3px 6px}
+.workTree{overflow:auto;flex:1}
+.workRow,.workAction,.workThread{width:100%;text-align:left;font-size:13px;line-height:20px;padding:9px}
+.workRow b,.workThread,.fileList button,#docToolbar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workRow .icon,.workAction .icon{color:#a8b9b7;flex:none}
+.workThread{padding:8px 9px 8px 17px;margin:2px 0 2px 18px;width:calc(100% - 18px);color:#acb6b4}
+.workThread.chosen,.boardChoices button.chosen{background:#203e36;color:#81f6ce}
+.workFooter{border-top:1px solid #303635;padding-top:10px}
+.workAction{font-size:12px}
+.projectDialog{box-sizing:border-box;width:min(428px,93vw);background:#1c2022;border:1px solid #394340;padding:0;color:#edf3f2;border-radius:15px;box-shadow:0 25px 70px #0008;font-size:13px}
+.projectDialog::backdrop{background:#060909a8;backdrop-filter:blur(3px)}
+.dialogTabs{border-bottom:1px solid #313738;padding:12px 15px;gap:4px}
+.dialogTabs button{font-size:13px;padding:8px 10px;color:#a3aeaa}
+.dialogTabs .chosen{color:#78ebc4;background:#284139}
+.dialogTabs .closeDialog{font-size:19px}
+.dialogBody{padding:5px 24px 22px}
+.dialogBody label{display:block;color:#b7c1bf;margin:19px 0 8px}
+.dialogBody input:not([hidden]),.pickFolder,.dialogBody select,.boardChoices button{width:100%;text-align:left;font-size:13px;border:1px solid #3a4443;background:#242a2b;border-radius:8px;color:#f3f7f6;padding:11px}
+.boardChoices button{margin:6px 0}
+.boardChoices button.chosen{border-color:#50be9c}
+.boardChoices small{margin-left:auto;font-size:11px;color:#9baaa7}
+.projectNote,.emptyWork p{font-size:12px;color:#9caaa7;line-height:1.7;margin:14px 0 24px}
+.dialogButtons{justify-content:flex-end}
+.dialogButtons button{padding:9px 18px}
+.emptyWork{padding:40px;text-align:center;margin:auto}
+.emptyWork .icon{width:35px;height:35px;color:#67dbb8;display:block;margin:0 auto 16px}
+.demoBoard{padding:24px;overflow:auto;font-size:13px}
+.demoBoard>small{color:#68e2b9}
+.boardPlan{display:flex;align-items:center;justify-content:space-evenly;gap:6px;background:radial-gradient(#33443e 1px,transparent 1px) 0 0/17px 17px,#101514;padding:28px 12px;min-height:190px;margin:20px 0;border:1px solid #303936;border-radius:8px;overflow:auto}
+.boardPlan button{background:#1b2826;border:1px solid #438574;padding:12px 7px;font-size:11px}
+.boardPlan small{display:block;color:#7ce2c0;margin-bottom:6px}
+.plan5,.plan10{background-color:#164b3c}
+.plan10{transform:perspective(750px) rotateX(31deg) rotateZ(-8deg) scale(.91);box-shadow:0 7px #0e3023}
+.demoBoard table{width:100%;border-collapse:collapse}
+.demoBoard td{border-bottom:1px solid #313938;padding:10px 4px}
+.demoBoard tr:first-child{color:#97aaa6}
+#docToolbar select{max-width:60%}
+#docToolbar b{max-width:36%}
+.fileList{flex-basis:clamp(108px,21cqw,215px)}
+@container(max-width:480px){#docToolbar b{max-width:20%}}
+</style>
+<style>
+#activeEngineering:not([hidden]){display:flex;align-items:center;min-width:0;gap:10px}
+.engineeringPicker{color-scheme:dark;background:#242a2b;color:#e2ecea;border:1px solid #414b4a;border-radius:6px;padding:6px 9px;max-width:min(190px,52%);font-size:12px;text-overflow:ellipsis;cursor:pointer;flex:none}
+.edaGroup{display:flex;align-items:center;gap:3px;white-space:nowrap;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.boardTab{color:#c3cecc;padding:6px 10px;font-size:12px;border:1px solid transparent;border-radius:6px}
+.boardTab[aria-pressed=true]{background:#203e36;color:#76f0c6;border-color:#376859;font-weight:600}
+.top-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:17vw}
+@media(max-width:1000px){.top .top-status{display:none}}
+@media(max-width:760px){.top:has(#activeEngineering:not([hidden])){height:auto;flex-wrap:wrap;row-gap:0;padding:5px 10px}#activeEngineering{order:9;width:100%;flex-basis:100%;padding:5px 0}}
+.top .brand,#edaButton{flex:none}
+.flowDemo{display:flex;flex-direction:column;align-items:center;gap:9px;color:#72d6b8;padding:32px 8px;background:radial-gradient(#26302f 1px,transparent 1px) 0 0/18px 18px,#101516;border-radius:9px}
+.flowDemo button{width:210px;max-width:95%;background:#1c2424;padding:12px 16px;text-align:left;border:1px solid #374944}
+.flowDemo button.chosen{border-color:#65dfba;background:#203b35}
+.flowDemo small{display:block;color:#b2c5c1;margin-top:4px}
+@media(max-width:820px){.top .top-status,.top .top-title{display:none}.top{gap:6px;padding:0 6px}}
+@media(max-width:510px){.top .brand{display:none}}
 </style></body>
 </html>

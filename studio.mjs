@@ -16,10 +16,27 @@ async function eda(...args) {
   const {stdout} = await promisify(execFile)('/Applications/嘉立创EDA(专业版).app/Contents/MacOS/LCEDA-Pro', args, {maxBuffer:32000000,timeout:15000})
   return JSON.parse(stdout).value
 }
-async function snapshot() {
+async function connectedProjects(){
+  const sessions=(await eda('session','list')).filter(s=>s.status==='alive'&&!s.headless)
+  const results=await Promise.allSettled(sessions.map(async s=>{
+    const project=await eda('invoke','--session',s.sessionId,'--code',`
+      const p=await eda.dmt_Project.getCurrentProjectInfo()
+      if(!p?.uuid)return null
+      let boards=[];try{boards=await eda.dmt_Board.getAllBoardsInfo()}catch{}
+      return {boards:(boards||[]).filter(b=>b.uuid).map(b=>({uuid:b.uuid,name:b.name||b.title})),uuid:p.uuid,name:p.friendlyName||p.name,team:p.teamUuid,
+        entries:(p.data||[]).map(d=>d.name||d.title||d.itemType).filter(Boolean)}
+    `)
+    return project?.uuid?{...project,id:'eda-'+project.uuid,session:s.sessionId}:null
+  }))
+  return results.map(r=>r.value).filter(Boolean)
+}
+async function snapshot(uuid,boardId) {
   const sessions = (await eda('session','list')).filter(s=>s.status==='alive' && !s.headless)
-  if(sessions.length!==1) throw Error('请保留一个嘉立创 EDA 窗口，并打开目标图纸')
-  return eda('invoke','--session',sessions[0].sessionId,'--code',`
+  const session=uuid?(await connectedProjects()).find(p=>p.uuid===uuid)?.session:sessions.length===1?sessions[0].sessionId:null
+  if(!session)throw Error('请在嘉立创 EDA 中打开关联工程及目标图纸')
+  return eda('invoke','--session',session,'--code',`
+    if(${JSON.stringify(uuid||'')} && (await eda.dmt_Project.getCurrentProjectInfo())?.uuid!==${JSON.stringify(uuid||'')})return null
+    if(${JSON.stringify(boardId||"")} && (await eda.dmt_Board.getCurrentBoardInfo())?.uuid!==${JSON.stringify(boardId||"")})return null
     const doc = await eda.dmt_SelectControl.getCurrentDocumentInfo()
     if (!doc) return null
     const blob = await eda.dmt_EditorControl.getCurrentRenderedAreaImage()
@@ -44,7 +61,8 @@ http.createServer(async (req,res)=>{
       return res.writeHead(200,{'Content-Type':'text/html;charset=utf-8'}).end(page)
     }
     if(req.method!=='POST'|| req.headers.origin!=='http://'+address || req.headers['x-studio']!=='1') return reply({},403)
-    if(path==='/snapshot') return reply(await snapshot())
+    if(path==='/projects') return reply(await connectedProjects())
+    if(path==='/snapshot') return reply(await snapshot(req.headers['x-project'],req.headers['x-board']))
     if(path==='/sources'){
       const docs = {}
       for(const [key,name] of files) docs[key]=await readFile(join(directory,name),'utf8')
